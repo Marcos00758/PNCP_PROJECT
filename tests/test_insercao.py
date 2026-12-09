@@ -15,6 +15,8 @@ try:
                                                          29323706, 28806900, 6, "Pregão - Eletrônico", "2025-05-02T07:16:01")
 
     conn.commit()
+    print(f"orgao id: {orgao_id}")
+    print(f"contratacao id: {contratacao_id}")
 except Exception as erro:
     conn.rollback()
     raise erro
