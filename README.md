@@ -53,6 +53,26 @@ So far I am:
 
 More advanced data analysis and anomaly detection will be added later.
 
+## Manual insertion check
+
+From the project root, run `python -m tests.test_insercao` with the existing
+`database/pncp.sqlite3` database initialized using `database/Query.sql`.
+The script keeps its current absolute database path; adjust it if the project is moved.
+
+It calls the get-or-insert functions in this order: organization, procurement,
+item, supplier and result, committing them together or rolling back on failure.
+Running it again reuses existing IDs without duplicating these records.
+Existing records are reused as stored; their fields are not updated.
+
+The fixed example uses procurement 52/2025 of CAMARA MUNICIPAL DE MOGI GUACU
+(CNPJ 48198725000162), item 1 (Microcomputador), and its result for supplier
+E.R. SOLUCOES INFORMATICA LTDA (CNPJ 05778325000547).
+Item and result data were checked on 2026-12-09 against the official PNCP
+[items endpoint](https://pncp.gov.br/api/pncp/v1/orgaos/48198725000162/compras/2025/52/itens)
+and [item 1 results endpoint](https://pncp.gov.br/api/pncp/v1/orgaos/48198725000162/compras/2025/52/itens/1/resultados).
+Monetary values are stored in integer cents. The existing `resultado.quantidade`
+column stores the value passed as `quantidade_homologada` to the Python function.
+
 ## Future ideas
 
 Some possible future features are:
