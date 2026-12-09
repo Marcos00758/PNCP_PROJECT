@@ -47,3 +47,91 @@ def obter_ou_inserir_contratacao(cursor, orgao_id: int, ano: int, sequencial: in
         return inserir_contratacao(cursor, orgao_id, ano, sequencial, numero_controle_pncp, numero_compra, processo, objeto_compra, 
                                    valor_total_estimado_centavos, valor_total_homologado_centavos, modalidade_id, modalidade_nome, data_publicacao)
     return resultado
+
+def inserir_item(cursor, contratacao_id:int, numero_item:int, descricao:str, material_ou_servico:str, quantidade: float, 
+                  unidade_medida:str, valor_unitario_estimado_centavos: int|None, valor_total_estimado_centavos:int|None) -> int:
+    """docstring"""
+    cursor.execute(
+        """INSERT INTO item (contratacao_id, numero_item, descricao, material_ou_servico, quantidade, unidade_medida,
+          valor_unitario_estimado_centavos, valor_total_estimado_centavos)
+        VALUES(?,?,?,?,?,?,?,?);""", (contratacao_id, numero_item, descricao, material_ou_servico, quantidade, unidade_medida,
+                                       valor_unitario_estimado_centavos, valor_total_estimado_centavos))
+    return cursor.lastrowid
+
+def buscar_item_id(cursor, contratacao_id:int, numero_item:int)->int|None:
+    """docstring"""
+    cursor.execute("SELECT id FROM item WHERE contratacao_id = ? AND numero_item = ?", (contratacao_id, numero_item))
+    resultado = cursor.fetchone()
+    if resultado is None:
+        return None
+    return resultado[0]
+
+def obter_ou_inserir_item(cursor, contratacao_id:int, numero_item:int, descricao:str, material_ou_servico:str, quantidade: int, 
+                  unidade_medida:str, valor_unitario_estimado_centavos: int|None, valor_total_estimado_centavos:int|None) -> int:
+    """docstring"""
+    resultado = buscar_item_id(cursor, contratacao_id, numero_item)
+    if resultado is None:
+        return inserir_item(cursor, contratacao_id, numero_item, descricao, material_ou_servico, quantidade, unidade_medida,
+                                       valor_unitario_estimado_centavos, valor_total_estimado_centavos)
+    return resultado
+
+def inserir_fornecedor(cursor, ni_fornecedor: str, razao_social: str | None, tipo_pessoa: str | None,
+                        porte_id: int | None, porte_nome: str | None, natureza_juridica_id: str | None,
+                          natureza_juridica_nome: str | None, codigo_pais: str | None)->int:
+    """docstring"""
+    cursor.execute(
+            """INSERT INTO fornecedor (ni_fornecedor, razao_social, tipo_pessoa, porte_id, porte_nome,
+              natureza_juridica_id, natureza_juridica_nome, codigo_pais)
+            VALUES(?,?,?,?,?,?,?,?);""", (ni_fornecedor, razao_social, tipo_pessoa, porte_id, porte_nome, natureza_juridica_id,
+                                           natureza_juridica_nome, codigo_pais))
+    return cursor.lastrowid
+
+def buscar_fornecedor_id(cursor, ni_fornecedor:str)->int|None:
+    """docstring"""
+    cursor.execute("SELECT id FROM fornecedor WHERE ni_fornecedor = ?", (ni_fornecedor,))
+    resultado = cursor.fetchone()
+    if resultado is None:
+        return None
+    return resultado[0]
+
+def obter_ou_inserir_fornecedor(cursor, ni_fornecedor: str, razao_social: str | None, tipo_pessoa: str | None,
+                        porte_id: int | None, porte_nome: str | None, natureza_juridica_id: str | None,
+                          natureza_juridica_nome: str | None, codigo_pais: str | None)->int:
+    """docstring"""
+    resultado = buscar_fornecedor_id(cursor, ni_fornecedor)
+    if resultado is None:
+        return inserir_fornecedor(cursor, ni_fornecedor, razao_social, tipo_pessoa, porte_id, porte_nome, natureza_juridica_id,
+                                 natureza_juridica_nome, codigo_pais)
+    return resultado
+
+def inserir_resultado(cursor, item_id:int, fornecedor_id:int, sequencial_resultado:int, quantidade_homologada:float,
+                      valor_unitario_homologado_centavos:int|None, valor_total_homologado_centavos:int|None, percentual_desconto:float,
+                        data_resultado:str, situacao_resultado_id:int, situacao_resultado_nome:str) -> int:
+    """docstring"""
+    cursor.execute(
+            """INSERT INTO resultado (item_id, fornecedor_id, sequencial_resultado, quantidade,
+            valor_unitario_homologado_centavos, valor_total_homologado_centavos, percentual_desconto, 
+            data_resultado, situacao_resultado_id, situacao_resultado_nome)
+            VALUES(?,?,?,?,?,?,?,?,?,?);""", (item_id, fornecedor_id, sequencial_resultado, quantidade_homologada,
+                                               valor_unitario_homologado_centavos, valor_total_homologado_centavos,
+                                                 percentual_desconto, data_resultado, situacao_resultado_id, situacao_resultado_nome))
+    return cursor.lastrowid
+
+def buscar_resultado_id(cursor, item_id:int, sequencial_resultado:int)->int|None:
+    """docstring"""
+    cursor.execute("SELECT id FROM resultado WHERE item_id = ? AND sequencial_resultado = ?", (item_id, sequencial_resultado))
+    resultado = cursor.fetchone()
+    if resultado is None:
+        return None
+    return resultado[0]
+
+def obter_ou_inserir_resultado(cursor, item_id:int, fornecedor_id:int, sequencial_resultado:int, quantidade_homologada:float,
+                      valor_unitario_homologado_centavos:int|None, valor_total_homologado_centavos:int|None, percentual_desconto:float,
+                        data_resultado:str, situacao_resultado_id:int, situacao_resultado_nome:str) -> int:
+    """docstring"""
+    resultado = buscar_resultado_id(cursor, item_id, sequencial_resultado)
+    if resultado is None:
+        return inserir_resultado(cursor, item_id, fornecedor_id, sequencial_resultado, quantidade_homologada,
+                                 valor_unitario_homologado_centavos, valor_total_homologado_centavos,
+                                   percentual_desconto, data_resultado, situacao_resultado_id, situacao_resultado_nome)
+    return resultado
