@@ -60,6 +60,9 @@ record to the field names used by `db.py`. `anoCompra` and `sequencialCompra`
 are required; missing keys raise `ValueError`. Other fields use `.get()` and
 default to `None`. Monetary values are converted to integer cents, preserving
 zero and `None`. The internal `orgao_id` must be supplied separately when saving.
+Monetary conversion uses `converter_valor_centavos`, which accepts integers,
+floats and `None`. `extrair_orgao` returns `cnpj`, `razao_social`, `poder_id`
+and `esfera_id`; `orgaoEntidade` and its `cnpj` key are required.
 
 From the project root, run `python -m tests.test_insercao` with the existing
 `database/pncp.sqlite3` database initialized using `database/Query.sql`.
