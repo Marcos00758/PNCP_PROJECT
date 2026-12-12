@@ -103,6 +103,26 @@ and [item 1 results endpoint](https://pncp.gov.br/api/pncp/v1/orgaos/48198725000
 Monetary values are stored in integer cents. The existing `resultado.quantidade`
 column stores the value passed as `quantidade_homologada` to the Python function.
 
+## Collection integration check
+
+For a direct API check, run `python -m tests.test_api`. It calls the existing
+publication, item and result query functions and checks their response structure
+using `assert`. Item and result checks use procurement 52/2025 of CAMARA
+MUNICIPAL DE MOGI GUACU, item 1. Each query is attempted even if another fails;
+any failure causes a nonzero exit status. This requires internet access and
+does not use the database or pipeline saving functions. A failure may indicate
+a network problem, a changed response format or changed published data; it
+does not by itself establish a PNCP-wide outage.
+
+Run `python -m tests.test_coleta` from the project root. This script uses
+`assert` checks and the real PNCP API for procurement 52/2025 of CAMARA
+MUNICIPAL DE MOGI GUACU. It checks the returned procurement ID, organization
+link, saved items, item 1 results and supplier links, and foreign key integrity.
+The database is created in memory from `database/Query.sql` and closed at the
+end; the local database is not modified. Internet access and a working
+`pipeline.salvar_contratacao_completa` implementation are required.
+Network errors or changes to published PNCP records can cause this test to fail.
+
 ## Future ideas
 
 Some possible future features are:
