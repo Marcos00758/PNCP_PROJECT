@@ -105,8 +105,5 @@ def buscar_resultado_itens(cnpj: str, ano: int, sequencial: int, numero_item: in
     
     return dados_resultado
 
-def converter_valor_centavos(valor: float|None)->int|None:
-    if isinstance(valor, float):
-        return int(round(valor*100))
-    return None
+
 

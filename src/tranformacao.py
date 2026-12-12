@@ -17,12 +17,7 @@ def extrair_orgao(contratacao: dict) -> dict:
         raise ValueError(
             f"Campo obrigatório do órgão ausente: {erro}") from erro
 
-    return {
-        "cnpj": cnpj,
-        "razao_social": razao_social,
-        "poder_id": poder_id,
-        "esfera_id": esfera_id,
-    }
+    return {"cnpj": cnpj, "razao_social": razao_social, "poder_id": poder_id, "esfera_id": esfera_id}
 
 
 def extrair_contratacao(contratacao: dict) -> dict:
@@ -55,4 +50,29 @@ def extrair_contratacao(contratacao: dict) -> dict:
         "modalidade_id": modalidade_id,
         "modalidade_nome": modalidade_nome,
         "data_publicacao": data_publicacao,
+    }
+
+
+def extrair_item(item: dict) -> dict:
+    """Extract and normalize procurement item data from PNCP."""
+    try:
+        numero_item = item["numeroItem"]
+        descricao = item.get("descricao")
+        material_ou_servico = item.get("materialOuServico")
+        quantidade = item.get("quantidade")
+        unidade_medida = item.get("unidadeMedida")
+        valor_unitario_estimado = item.get("valorUnitarioEstimado")
+        valor_total_estimado = item.get("valorTotal")
+    except KeyError as erro:
+        raise ValueError(
+            f"Campo obrigatório do item ausente: {erro}") from erro
+
+    return {
+        "numero_item": numero_item,
+        "descricao": descricao,
+        "material_ou_servico": material_ou_servico,
+        "quantidade": quantidade,
+        "unidade_medida": unidade_medida,
+        "valor_unitario_estimado_centavos": converter_valor_centavos(valor_unitario_estimado),
+        "valor_total_estimado_centavos": converter_valor_centavos(valor_total_estimado),
     }

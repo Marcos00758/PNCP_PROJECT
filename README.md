@@ -64,6 +64,13 @@ Monetary conversion uses `converter_valor_centavos`, which accepts integers,
 floats and `None`. `extrair_orgao` returns `cnpj`, `razao_social`, `poder_id`
 and `esfera_id`; `orgaoEntidade` and its `cnpj` key are required.
 
+`extrair_item` maps PNCP procurement item fields to the arguments used by
+`obter_ou_inserir_item`. `numeroItem` is required; missing it raises `ValueError`.
+Other fields use `.get()`: `unidadeMedida` maps to `unidade_medida`,
+`materialOuServico` maps to `material_ou_servico`, and `valorUnitarioEstimado`
+and `valorTotal` map to estimated values in cents. The internal
+`contratacao_id` is supplied separately when saving and is not returned.
+
 From the project root, run `python -m tests.test_insercao` with the existing
 `database/pncp.sqlite3` database initialized using `database/Query.sql`.
 The script keeps its current absolute database path; adjust it if the project is moved.
