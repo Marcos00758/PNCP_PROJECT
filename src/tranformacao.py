@@ -76,3 +76,57 @@ def extrair_item(item: dict) -> dict:
         "valor_unitario_estimado_centavos": converter_valor_centavos(valor_unitario_estimado),
         "valor_total_estimado_centavos": converter_valor_centavos(valor_total_estimado),
     }
+
+
+def extrair_resultado(resultado: dict) -> dict:
+    """Extract and normalize procurement item result data from PNCP."""
+    try:
+        sequencial_resultado = resultado["sequencialResultado"]
+        quantidade_homologada = resultado.get("quantidadeHomologada")
+        valor_unitario_homologado = resultado.get("valorUnitarioHomologado")
+        valor_total_homologado = resultado.get("valorTotalHomologado")
+        percentual_desconto = resultado.get("percentualDesconto")
+        data_resultado = resultado.get("dataResultado")
+        situacao_resultado_id = resultado.get("situacaoCompraItemResultadoId")
+        situacao_resultado_nome = resultado.get("situacaoCompraItemResultadoNome")
+    except KeyError as erro:
+        raise ValueError(
+            f"Campo obrigatório do resultado ausente: {erro}") from erro
+
+    return {
+        "sequencial_resultado": sequencial_resultado,
+        "quantidade_homologada": quantidade_homologada,
+        "valor_unitario_homologado_centavos": converter_valor_centavos(valor_unitario_homologado),
+        "valor_total_homologado_centavos": converter_valor_centavos(valor_total_homologado),
+        "percentual_desconto": percentual_desconto,
+        "data_resultado": data_resultado,
+        "situacao_resultado_id": situacao_resultado_id,
+        "situacao_resultado_nome": situacao_resultado_nome,
+    }
+
+
+def extrair_fornecedor(resultado: dict) -> dict:
+    """Extract and normalize supplier data from a PNCP item result."""
+    try:
+        ni_fornecedor = resultado["niFornecedor"]
+        razao_social = resultado.get("nomeRazaoSocialFornecedor")
+        tipo_pessoa = resultado.get("tipoPessoa")
+        porte_id = resultado.get("porteFornecedorId")
+        porte_nome = resultado.get("porteFornecedorNome")
+        natureza_juridica_id = resultado.get("naturezaJuridicaId")
+        natureza_juridica_nome = resultado.get("naturezaJuridicaNome")
+        codigo_pais = resultado.get("codigoPais")
+    except KeyError as erro:
+        raise ValueError(
+            f"Campo obrigatório do fornecedor ausente: {erro}") from erro
+
+    return {
+        "ni_fornecedor": ni_fornecedor,
+        "razao_social": razao_social,
+        "tipo_pessoa": tipo_pessoa,
+        "porte_id": porte_id,
+        "porte_nome": porte_nome,
+        "natureza_juridica_id": natureza_juridica_id,
+        "natureza_juridica_nome": natureza_juridica_nome,
+        "codigo_pais": codigo_pais,
+    }
