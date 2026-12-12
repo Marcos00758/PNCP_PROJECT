@@ -80,6 +80,11 @@ The result's homologated unit and total values are converted to cents using
 The returned dictionaries match the insertion arguments; `item_id` and
 `fornecedor_id` are supplied separately when saving the result.
 
+All five extraction functions reject `None` in required fields with the same
+`ValueError` message used for a missing key. This also applies to
+`orgaoEntidade` itself. The checks use `is None`, preserving zero values;
+optional fields still accept `None`.
+
 From the project root, run `python -m tests.test_insercao` with the existing
 `database/pncp.sqlite3` database initialized using `database/Query.sql`.
 The script keeps its current absolute database path; adjust it if the project is moved.

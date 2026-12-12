@@ -9,7 +9,11 @@ def extrair_orgao(contratacao: dict) -> dict:
     from a PNCP procurement record.
     """
     try:
+        if contratacao["orgaoEntidade"] is None:
+            raise KeyError("orgaoEntidade")
         cnpj = contratacao["orgaoEntidade"]["cnpj"]
+        if cnpj is None:
+            raise KeyError("cnpj")
         razao_social = contratacao["orgaoEntidade"].get("razaoSocial")
         poder_id = contratacao["orgaoEntidade"].get("poderId")
         esfera_id = contratacao["orgaoEntidade"].get("esferaId")
@@ -24,7 +28,11 @@ def extrair_contratacao(contratacao: dict) -> dict:
     """Extract and normalize procurement data from PNCP."""
     try:
         ano = contratacao["anoCompra"]
+        if ano is None:
+            raise KeyError("anoCompra")
         sequencial = contratacao["sequencialCompra"]
+        if sequencial is None:
+            raise KeyError("sequencialCompra")
         numero_controle_pncp = contratacao.get("numeroControlePNCP")
         numero_compra = contratacao.get("numeroCompra")
         processo = contratacao.get("processo")
@@ -57,6 +65,8 @@ def extrair_item(item: dict) -> dict:
     """Extract and normalize procurement item data from PNCP."""
     try:
         numero_item = item["numeroItem"]
+        if numero_item is None:
+            raise KeyError("numeroItem")
         descricao = item.get("descricao")
         material_ou_servico = item.get("materialOuServico")
         quantidade = item.get("quantidade")
@@ -82,6 +92,8 @@ def extrair_resultado(resultado: dict) -> dict:
     """Extract and normalize procurement item result data from PNCP."""
     try:
         sequencial_resultado = resultado["sequencialResultado"]
+        if sequencial_resultado is None:
+            raise KeyError("sequencialResultado")
         quantidade_homologada = resultado.get("quantidadeHomologada")
         valor_unitario_homologado = resultado.get("valorUnitarioHomologado")
         valor_total_homologado = resultado.get("valorTotalHomologado")
@@ -109,6 +121,8 @@ def extrair_fornecedor(resultado: dict) -> dict:
     """Extract and normalize supplier data from a PNCP item result."""
     try:
         ni_fornecedor = resultado["niFornecedor"]
+        if ni_fornecedor is None:
+            raise KeyError("niFornecedor")
         razao_social = resultado.get("nomeRazaoSocialFornecedor")
         tipo_pessoa = resultado.get("tipoPessoa")
         porte_id = resultado.get("porteFornecedorId")
