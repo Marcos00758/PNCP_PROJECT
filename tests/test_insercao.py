@@ -17,7 +17,7 @@ try:
     # Item 1 e seu resultado na contratação 52/2025, consultados no PNCP em 09/12/2026.
     # Valores monetários em centavos, seguindo o padrão da contratação acima.
     item_id = db.obter_ou_inserir_item(cursor, contratacao_id, 1, "Microcomputador", "M", 10,
-                                      "Unidade  ", 740067, 7400670)
+                                      "Unidade", 740067, 7400670)
 
     fornecedor_id = db.obter_ou_inserir_fornecedor(cursor, "05778325000547", "E.R. SOLUCOES INFORMATICA LTDA",
                                                   "PJ", 3, "Demais", "2062", "Sociedade Empresária Limitada", "BRA")
@@ -31,8 +31,8 @@ try:
     print(f"item id: {item_id}")
     print(f"fornecedor id: {fornecedor_id}")
     print(f"resultado id: {resultado_id}")
-except Exception as erro:
+except Exception:
     conn.rollback()
-    raise erro
+    raise 
 finally:
     conn.close()
