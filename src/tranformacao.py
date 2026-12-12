@@ -1,3 +1,8 @@
+def converter_valor_centavos(valor: int|float|None)->int|None:
+    if isinstance(valor, (int, float)):
+        return int(round(valor*100))
+    return None
+
 def extrair_orgao(contratacao: dict) -> dict:
     """
     Extract and normalize organization data
@@ -11,6 +16,14 @@ def extrair_orgao(contratacao: dict) -> dict:
     except KeyError as erro:
         raise ValueError(
             f"Campo obrigatório do órgão ausente: {erro}") from erro
+
+    return {
+        "cnpj": cnpj,
+        "razao_social": razao_social,
+        "poder_id": poder_id,
+        "esfera_id": esfera_id,
+    }
+
 
 def extrair_contratacao(contratacao: dict) -> dict:
     """Extract and normalize procurement data from PNCP."""
@@ -37,12 +50,8 @@ def extrair_contratacao(contratacao: dict) -> dict:
         "numero_compra": numero_compra,
         "processo": processo,
         "objeto_compra": objeto_compra,
-        "valor_total_estimado_centavos": (
-            int(round(valor_total_estimado * 100)) if valor_total_estimado is not None else None
-        ),
-        "valor_total_homologado_centavos": (
-            int(round(valor_total_homologado * 100)) if valor_total_homologado is not None else None
-        ),
+        "valor_total_estimado_centavos": converter_valor_centavos(valor_total_estimado),
+        "valor_total_homologado_centavos": converter_valor_centavos(valor_total_homologado),
         "modalidade_id": modalidade_id,
         "modalidade_nome": modalidade_nome,
         "data_publicacao": data_publicacao,
