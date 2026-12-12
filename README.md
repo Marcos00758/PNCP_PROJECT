@@ -55,6 +55,12 @@ More advanced data analysis and anomaly detection will be added later.
 
 ## Manual insertion check
 
+`src/tranformacao.py` provides `extrair_contratacao` to map a PNCP procurement
+record to the field names used by `db.py`. `anoCompra` and `sequencialCompra`
+are required; missing keys raise `ValueError`. Other fields use `.get()` and
+default to `None`. Monetary values are converted to integer cents, preserving
+zero and `None`. The internal `orgao_id` must be supplied separately when saving.
+
 From the project root, run `python -m tests.test_insercao` with the existing
 `database/pncp.sqlite3` database initialized using `database/Query.sql`.
 The script keeps its current absolute database path; adjust it if the project is moved.
