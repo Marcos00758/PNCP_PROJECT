@@ -71,6 +71,15 @@ Other fields use `.get()`: `unidadeMedida` maps to `unidade_medida`,
 and `valorTotal` map to estimated values in cents. The internal
 `contratacao_id` is supplied separately when saving and is not returned.
 
+`extrair_fornecedor` and `extrair_resultado` read the same PNCP item result
+record. `niFornecedor` is required for the supplier and `sequencialResultado`
+is required for the result, following the lookup keys in `db.py`; missing keys
+raise `ValueError`. Other fields use `.get()` and default to `None`.
+The result's homologated unit and total values are converted to cents using
+`converter_valor_centavos`; quantity and discount are preserved as supplied.
+The returned dictionaries match the insertion arguments; `item_id` and
+`fornecedor_id` are supplied separately when saving the result.
+
 From the project root, run `python -m tests.test_insercao` with the existing
 `database/pncp.sqlite3` database initialized using `database/Query.sql`.
 The script keeps its current absolute database path; adjust it if the project is moved.
