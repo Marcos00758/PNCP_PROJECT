@@ -87,3 +87,12 @@ CREATE TABLE resultado (
     UNIQUE (item_id, sequencial_resultado)
 
 );
+
+CREATE TABLE progresso (
+    id INTEGER PRIMARY KEY,
+    uf TEXT NOT NULL UNIQUE,
+    data_inicial INTEGER NOT NULL,
+    data_final INTEGER NOT NULL,
+    codigo_modalidade_contratacao TEXT NOT NULL,
+    pagina INTEGER NOT NULL
+);

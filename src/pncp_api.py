@@ -1,6 +1,6 @@
 import requests as rqs
-from src import pipeline
-from src import transformacao
+import pipeline
+import transformacao
 
 pagina = 1
 params_publicacao = {"dataInicial": 20250501,
