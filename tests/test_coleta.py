@@ -30,6 +30,7 @@ conn = sql.connect(":memory:")
 try:
     esquema = Path(__file__).resolve().parents[1] / "database" / "Query.sql"
     conn.executescript(esquema.read_text(encoding="utf-8"))
+    conn.execute("PRAGMA foreign_keys = ON")
     cursor = conn.cursor()
 
     contratacao_id = pncp_api.coletar_contratacao_completa(cursor, contratacao_teste)

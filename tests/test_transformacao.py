@@ -9,7 +9,18 @@ orgao_json = {
     }
 }
 
+orgao_invalido = {
+    "orgaoEntidade": {
+        "razaoSocial": "CAMARA MUNICIPAL"
+    }
+}
+
 dados = transformacao.extrair_orgao(orgao_json)
 
 assert dados["cnpj"] == "48198725000162"
 assert dados["poder_id"] == "L"
+
+try:
+    dados = transformacao.extrair_orgao(orgao_invalido)
+except Exception:
+    raise
