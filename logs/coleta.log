@@ -1,0 +1,404 @@
+2026-12-26 00:16:41,604 | INFO | Execução da coleta encerrada.
+2026-12-26 00:17:22,739 | INFO | Iniciando processamento da página 1
+2026-12-26 00:17:23,916 | INFO | Contratação 44477909000100-1-000382/2025 salva com ID 2
+2026-12-26 00:17:24,391 | INFO | Contratação 45279627000161-1-000035/2025 salva com ID 3
+2026-12-26 00:17:26,089 | INFO | Contratação 45279627000161-1-000036/2025 salva com ID 4
+2026-12-26 00:17:26,090 | INFO | Execução da coleta encerrada.
+2026-12-26 16:42:49,824 | INFO | Iniciando processamento da página 1
+2026-12-26 16:42:51,691 | INFO | Contratação 44477909000100-1-000382/2025 salva com ID 1
+2026-12-26 16:42:52,293 | INFO | Contratação 45279627000161-1-000035/2025 salva com ID 2
+2026-12-26 16:42:56,853 | ERROR | Falha ao realizar a conexão com a API.
+Traceback (most recent call last):
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "C:\Users\cida3\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "C:\Users\cida3\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\src\main.py", line 39, in <module>
+    contratacao_id = pncp.coletar_contratacao_completa(cursor, contratacao)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\src\pncp_api.py", line 170, in coletar_contratacao_completa
+    dados_itens = buscar_itens_contratacao(cnpj, ano, sequencial)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\src\pncp_api.py", line 90, in buscar_itens_contratacao
+    response = rqs.get(url_itens,params={"pagina": pagina, "tamanhoPagina": 50} ,timeout=10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-26 16:42:57,203 | INFO | Execução da coleta encerrada.
+2026-12-26 16:47:16,225 | INFO | Iniciando processamento da página 1
+2026-12-26 16:47:18,113 | INFO | Contratação 44477909000100-1-000382/2025 salva com ID 1
+2026-12-26 16:47:18,725 | INFO | Contratação 45279627000161-1-000035/2025 salva com ID 2
+2026-12-26 16:47:21,078 | INFO | Contratação 45279627000161-1-000036/2025 salva com ID 3
+2026-12-26 16:47:49,740 | INFO | Contratação 45279627000161-1-000037/2025 salva com ID 4
+2026-12-26 16:47:53,487 | INFO | Contratação 48198725000162-1-000052/2025 salva com ID 5
+2026-12-26 16:47:57,291 | INFO | Contratação 46374500000194-1-003439/2025 salva com ID 6
+2026-12-26 16:47:58,916 | INFO | Contratação 46377800000127-1-001783/2025 salva com ID 7
+2026-12-26 16:48:02,271 | INFO | Contratação 60747318000162-1-000718/2025 salva com ID 8
+2026-12-26 16:48:09,984 | INFO | Contratação 60747318000162-1-000719/2025 salva com ID 9
+2026-12-26 16:48:15,295 | INFO | Contratação 46377800000127-1-001784/2025 salva com ID 10
+2026-12-26 16:48:15,304 | INFO | Progresso da pagina 1 salvo.
+2026-12-26 16:48:16,572 | INFO | Iniciando processamento da página 2
+2026-12-26 16:48:17,193 | INFO | Contratação 49226780000181-1-000012/2025 salva com ID 11
+2026-12-26 16:48:19,135 | INFO | Contratação 50544220000154-1-000054/2025 salva com ID 12
+2026-12-26 16:48:20,494 | INFO | Contratação 46374500000194-1-003440/2025 salva com ID 13
+2026-12-26 16:48:34,122 | INFO | Contratação 96291141000180-1-001836/2025 salva com ID 14
+2026-12-26 16:48:50,068 | INFO | Contratação 96291141000180-1-001837/2025 salva com ID 15
+2026-12-26 16:48:52,679 | INFO | Contratação 46374500000194-1-003441/2025 salva com ID 16
+2026-12-26 16:48:53,332 | INFO | Contratação 96291141000180-1-001838/2025 salva com ID 17
+2026-12-26 16:49:02,423 | INFO | Contratação 96291141000180-1-001839/2025 salva com ID 18
+2026-12-26 16:49:03,976 | INFO | Contratação 96291141000180-1-001840/2025 salva com ID 19
+2026-12-26 16:49:15,660 | INFO | Contratação 96291141000180-1-001841/2025 salva com ID 20
+2026-12-26 16:49:15,668 | INFO | Progresso da pagina 2 salvo.
+2026-12-26 16:49:16,604 | INFO | Iniciando processamento da página 3
+2026-12-26 16:49:17,398 | INFO | Contratação 46374500000194-1-003442/2025 salva com ID 21
+2026-12-26 16:49:18,654 | INFO | Contratação 46377800000127-1-001785/2025 salva com ID 22
+2026-12-26 16:49:39,506 | INFO | Contratação 96291141000180-1-001842/2025 salva com ID 23
+2026-12-26 16:49:40,848 | INFO | Contratação 51426849000162-1-000008/2025 salva com ID 24
+2026-12-26 16:49:42,826 | INFO | Contratação 46374500000194-1-003443/2025 salva com ID 25
+2026-12-26 16:49:44,058 | INFO | Contratação 96291141000180-1-001843/2025 salva com ID 26
+2026-12-26 16:49:45,340 | INFO | Contratação 46377800000127-1-001786/2025 salva com ID 27
+2026-12-26 16:49:49,233 | INFO | Contratação 60448040000122-1-000317/2025 salva com ID 28
+2026-12-26 16:49:50,607 | INFO | Contratação 96291141000180-1-001844/2025 salva com ID 29
+2026-12-26 16:49:52,646 | INFO | Contratação 60448040000122-1-000318/2025 salva com ID 30
+2026-12-26 16:49:52,653 | INFO | Progresso da pagina 3 salvo.
+2026-12-26 16:49:53,366 | INFO | Iniciando processamento da página 4
+2026-12-26 16:49:53,989 | INFO | Contratação 46377800000127-1-001787/2025 salva com ID 31
+2026-12-26 16:49:59,381 | INFO | Contratação 46374500000194-1-003444/2025 salva com ID 32
+2026-12-26 16:50:00,847 | INFO | Contratação 45693777000702-1-000060/2025 salva com ID 33
+2026-12-26 16:50:02,967 | INFO | Contratação 63025530000104-1-001417/2025 salva com ID 34
+2026-12-26 16:50:09,400 | INFO | Contratação 00000368000150-1-000034/2025 salva com ID 35
+2026-12-26 16:50:11,857 | INFO | Contratação 00000368000150-1-000035/2025 salva com ID 36
+2026-12-26 16:50:13,284 | INFO | Contratação 44480283000191-1-000023/2025 salva com ID 37
+2026-12-26 16:50:23,991 | INFO | Contratação 44480283000191-1-000024/2025 salva com ID 38
+2026-12-26 16:50:28,172 | INFO | Contratação 44480283000191-1-000025/2025 salva com ID 39
+2026-12-26 16:50:36,956 | INFO | Contratação 46200846000176-1-003654/2025 salva com ID 40
+2026-12-26 16:50:36,963 | INFO | Progresso da pagina 4 salvo.
+2026-12-26 16:50:37,775 | INFO | Iniciando processamento da página 5
+2026-12-26 16:50:39,011 | INFO | Contratação 96291141000180-1-001845/2025 salva com ID 41
+2026-12-26 16:50:40,245 | INFO | Contratação 60747318000162-1-000720/2025 salva com ID 42
+2026-12-26 16:50:41,512 | INFO | Contratação 46634333000173-1-000491/2025 salva com ID 43
+2026-12-26 16:51:34,375 | INFO | Contratação 45685872000179-1-000085/2025 salva com ID 44
+2026-12-26 16:51:35,631 | INFO | Contratação 44518371000135-1-000059/2025 salva com ID 45
+2026-12-26 16:51:36,381 | INFO | Contratação 44518371000135-1-000060/2025 salva com ID 46
+2026-12-26 16:51:37,121 | INFO | Contratação 44215846000114-1-000098/2025 salva com ID 47
+2026-12-26 16:51:37,946 | INFO | Contratação 44215846000114-1-000099/2025 salva com ID 48
+2026-12-26 16:51:41,554 | INFO | Contratação 49556863000139-1-000025/2025 salva com ID 49
+2026-12-26 16:51:42,744 | INFO | Contratação 45150166000122-1-000015/2025 salva com ID 50
+2026-12-26 16:51:42,752 | INFO | Progresso da pagina 5 salvo.
+2026-12-26 16:51:42,753 | INFO | Execução da coleta encerrada.
+2026-12-26 17:01:16,993 | INFO | Iniciando processamento da página 6
+2026-12-26 17:01:23,146 | INFO | Contratação 46374500000194-1-003445/2025 salva com ID 51
+2026-12-26 17:01:28,169 | INFO | Contratação 46374500000194-1-003446/2025 salva com ID 52
+2026-12-26 17:01:28,803 | INFO | Contratação 46374500000194-1-003447/2025 salva com ID 53
+2026-12-26 17:01:32,541 | INFO | Contratação 46374500000194-1-003448/2025 salva com ID 54
+2026-12-26 17:01:34,570 | INFO | Contratação 10882594000165-1-000108/2025 salva com ID 55
+2026-12-26 17:01:36,472 | INFO | Contratação 44480283000191-1-000026/2025 salva com ID 56
+2026-12-26 17:01:37,769 | INFO | Contratação 48031918000124-1-000935/2025 salva com ID 57
+2026-12-26 17:01:39,095 | INFO | Contratação 46374500000194-1-003449/2025 salva com ID 58
+2026-12-26 17:01:41,220 | INFO | Contratação 51213049000163-1-000028/2025 salva com ID 59
+2026-12-26 17:01:43,241 | INFO | Contratação 51213049000163-1-000029/2025 salva com ID 60
+2026-12-26 17:01:43,251 | INFO | Progresso da pagina 6 salvo.
+2026-12-26 17:01:44,930 | INFO | Iniciando processamento da página 7
+2026-12-26 17:01:46,516 | INFO | Contratação 51885242000140-1-000395/2025 salva com ID 61
+2026-12-26 17:01:50,902 | INFO | Contratação 60747318000162-1-000721/2025 salva com ID 62
+2026-12-26 17:01:59,134 | INFO | Contratação 63025530000104-1-001418/2025 salva com ID 63
+2026-12-26 17:02:00,577 | INFO | Contratação 60747318000162-1-000722/2025 salva com ID 64
+2026-12-26 17:02:02,560 | INFO | Contratação 13864377000130-1-000703/2025 salva com ID 65
+2026-12-26 17:02:03,949 | INFO | Contratação 46374500000194-1-003450/2025 salva com ID 66
+2026-12-26 17:02:06,743 | INFO | Contratação 46374500000194-1-003451/2025 salva com ID 67
+2026-12-26 17:02:08,804 | INFO | Contratação 00394429018581-1-000036/2025 salva com ID 68
+2026-12-26 17:02:28,538 | INFO | Contratação 96291141000180-1-001846/2025 salva com ID 69
+2026-12-26 17:02:46,663 | INFO | Contratação 96291141000180-1-001847/2025 salva com ID 70
+2026-12-26 17:02:46,696 | INFO | Progresso da pagina 7 salvo.
+2026-12-26 17:02:49,489 | INFO | Iniciando processamento da página 8
+2026-12-26 17:03:20,226 | INFO | Contratação 63025530000104-1-001419/2025 salva com ID 71
+2026-12-26 17:03:27,363 | INFO | Contratação 46377800000127-1-001788/2025 salva com ID 72
+2026-12-26 17:03:31,790 | INFO | Contratação 46374500000194-1-003452/2025 salva com ID 73
+2026-12-26 17:03:35,015 | INFO | Contratação 63025530000104-1-001420/2025 salva com ID 74
+2026-12-26 17:03:46,462 | INFO | Contratação 96291141000180-1-001848/2025 salva com ID 75
+2026-12-26 17:03:50,792 | INFO | Contratação 00394429018581-1-000037/2025 salva com ID 76
+2026-12-26 17:03:53,978 | INFO | Contratação 60747318000162-1-000723/2025 salva com ID 77
+2026-12-26 17:04:04,119 | INFO | Contratação 46374500000194-1-003453/2025 salva com ID 78
+2026-12-26 17:04:05,775 | INFO | Contratação 46374500000194-1-003454/2025 salva com ID 79
+2026-12-26 17:04:07,483 | INFO | Contratação 60448040000122-1-000319/2025 salva com ID 80
+2026-12-26 17:04:07,501 | INFO | Progresso da pagina 8 salvo.
+2026-12-26 17:04:09,696 | INFO | Iniciando processamento da página 9
+2026-12-26 17:04:17,082 | INFO | Contratação 46374500000194-1-003455/2025 salva com ID 81
+2026-12-26 17:04:21,494 | INFO | Contratação 60747318000162-1-000724/2025 salva com ID 82
+2026-12-26 17:04:34,332 | INFO | Contratação 00394429018581-1-000038/2025 salva com ID 83
+2026-12-26 17:04:37,398 | INFO | Contratação 45693777000702-1-000061/2025 salva com ID 84
+2026-12-26 17:04:39,013 | INFO | Contratação 24082016000159-1-000192/2025 salva com ID 85
+2026-12-26 17:04:42,022 | INFO | Contratação 46374500000194-1-003456/2025 salva com ID 86
+2026-12-26 17:04:44,992 | INFO | Contratação 43762376000146-1-000009/2025 salva com ID 87
+2026-12-26 17:04:46,668 | INFO | Contratação 46374500000194-1-003457/2025 salva com ID 88
+2026-12-26 17:04:51,165 | INFO | Contratação 46374500000194-1-003458/2025 salva com ID 89
+2026-12-26 17:04:58,672 | INFO | Contratação 56023443000152-1-000331/2025 salva com ID 90
+2026-12-26 17:04:58,690 | INFO | Progresso da pagina 9 salvo.
+2026-12-26 17:05:00,808 | INFO | Iniciando processamento da página 10
+2026-12-26 17:05:05,219 | INFO | Contratação 46374500000194-1-003459/2025 salva com ID 91
+2026-12-26 17:05:09,698 | INFO | Contratação 46374500000194-1-003460/2025 salva com ID 92
+2026-12-26 17:05:14,790 | INFO | Contratação 96291141000180-1-001849/2025 salva com ID 93
+2026-12-26 17:05:26,040 | INFO | Contratação 46374500000194-1-003461/2025 salva com ID 94
+2026-12-26 17:05:27,696 | INFO | Contratação 46374500000194-1-003462/2025 salva com ID 95
+2026-12-26 17:08:18,115 | INFO | Contratação 46377800000127-1-001789/2025 salva com ID 96
+2026-12-26 17:08:23,201 | INFO | Contratação 13864377000130-1-000704/2025 salva com ID 97
+2026-12-26 17:08:38,428 | INFO | Contratação 62070362000106-1-000278/2025 salva com ID 98
+2026-12-26 17:08:41,613 | INFO | Contratação 46374500000194-1-003463/2025 salva com ID 99
+2026-12-26 17:08:46,296 | INFO | Contratação 46374500000194-1-003464/2025 salva com ID 100
+2026-12-26 17:08:46,318 | INFO | Progresso da pagina 10 salvo.
+2026-12-26 17:08:48,149 | INFO | Iniciando processamento da página 11
+2026-12-26 17:09:01,516 | INFO | Contratação 24082016000159-1-000193/2025 salva com ID 101
+2026-12-26 17:09:14,528 | INFO | Contratação 08036157000189-1-000054/2025 salva com ID 102
+2026-12-26 17:09:17,770 | INFO | Contratação 08036157000189-1-000055/2025 salva com ID 103
+2026-12-26 17:09:19,391 | INFO | Contratação 63025530000104-1-001421/2025 salva com ID 104
+2026-12-26 17:09:34,399 | INFO | Contratação 45787678000102-1-000075/2025 salva com ID 105
+2026-12-26 17:09:40,493 | INFO | Contratação 46374500000194-1-003465/2025 salva com ID 106
+2026-12-26 17:10:25,821 | INFO | Contratação 96291141000180-1-001850/2025 salva com ID 107
+2026-12-26 17:10:30,485 | INFO | Contratação 46377800000127-1-001790/2025 salva com ID 108
+2026-12-26 17:10:56,556 | INFO | Contratação 46374500000194-1-003466/2025 salva com ID 109
+2026-12-26 17:11:02,198 | INFO | Contratação 00508903000188-1-000892/2025 salva com ID 110
+2026-12-26 17:11:02,216 | INFO | Progresso da pagina 11 salvo.
+2026-12-26 17:11:04,040 | INFO | Iniciando processamento da página 12
+2026-12-26 17:11:12,116 | INFO | Contratação 46374500000194-1-003467/2025 salva com ID 111
+2026-12-26 17:11:13,673 | INFO | Contratação 05494401000169-1-000015/2025 salva com ID 112
+2026-12-26 17:11:25,934 | INFO | Contratação 46374500000194-1-003468/2025 salva com ID 113
+2026-12-26 17:11:28,796 | INFO | Contratação 63025530000104-1-001422/2025 salva com ID 114
+2026-12-26 17:11:31,710 | INFO | Contratação 46374500000194-1-003469/2025 salva com ID 115
+2026-12-26 17:11:37,343 | INFO | Contratação 46374500000194-1-003470/2025 salva com ID 116
+2026-12-26 17:11:41,536 | INFO | Contratação 46374500000194-1-003471/2025 salva com ID 117
+2026-12-26 17:11:51,527 | INFO | Contratação 44480283000191-1-000027/2025 salva com ID 118
+2026-12-26 17:11:58,800 | INFO | Contratação 46384111000140-1-000646/2025 salva com ID 119
+2026-12-26 17:12:00,396 | INFO | Contratação 13864377000130-1-000705/2025 salva com ID 120
+2026-12-26 17:12:00,416 | INFO | Progresso da pagina 12 salvo.
+2026-12-26 17:12:02,232 | INFO | Iniciando processamento da página 13
+2026-12-26 17:12:03,729 | INFO | Contratação 13864377000130-1-000706/2025 salva com ID 121
+2026-12-26 17:12:09,379 | INFO | Contratação 13864377000130-1-000707/2025 salva com ID 122
+2026-12-26 17:12:14,928 | INFO | Contratação 46377800000127-1-001791/2025 salva com ID 123
+2026-12-26 17:12:18,321 | INFO | Contratação 46374500000194-1-003472/2025 salva com ID 124
+2026-12-26 17:12:21,429 | INFO | Contratação 60448040000122-1-000320/2025 salva com ID 125
+2026-12-26 17:12:52,282 | INFO | Contratação 46374500000194-1-003473/2025 salva com ID 126
+2026-12-26 17:12:55,206 | INFO | Contratação 63025530000104-1-001423/2025 salva com ID 127
+2026-12-26 17:12:56,763 | INFO | Contratação 46374500000194-1-003474/2025 salva com ID 128
+2026-12-26 17:13:25,740 | INFO | Contratação 63025530000104-1-001424/2025 salva com ID 129
+2026-12-26 17:13:28,817 | INFO | Contratação 46374500000194-1-003475/2025 salva com ID 130
+2026-12-26 17:13:28,833 | INFO | Progresso da pagina 13 salvo.
+2026-12-26 17:13:33,640 | INFO | Iniciando processamento da página 14
+2026-12-26 17:13:45,889 | INFO | Contratação 46374500000194-1-003476/2025 salva com ID 131
+2026-12-26 17:13:47,308 | INFO | Contratação 46374500000194-1-003477/2025 salva com ID 132
+2026-12-26 17:15:09,451 | INFO | Contratação 96291141000180-1-001851/2025 salva com ID 133
+2026-12-26 17:15:14,976 | INFO | Contratação 46374500000194-1-003478/2025 salva com ID 134
+2026-12-26 17:15:17,920 | INFO | Contratação 46068425000133-1-000935/2025 salva com ID 135
+2026-12-26 17:15:53,910 | INFO | Contratação 96291141000180-1-001852/2025 salva com ID 136
+2026-12-26 17:16:13,058 | INFO | Contratação 63025530000104-1-001425/2025 salva com ID 137
+2026-12-26 17:16:14,631 | INFO | Contratação 07750478000188-1-000238/2025 salva com ID 138
+2026-12-26 17:16:30,030 | INFO | Contratação 46374500000194-1-003479/2025 salva com ID 139
+2026-12-26 17:16:59,613 | INFO | Contratação 48031918000124-1-000936/2025 salva com ID 140
+2026-12-26 17:16:59,633 | INFO | Progresso da pagina 14 salvo.
+2026-12-26 17:17:02,037 | INFO | Iniciando processamento da página 15
+2026-12-26 17:17:06,129 | INFO | Contratação 13864377000130-1-000708/2025 salva com ID 141
+2026-12-26 17:17:09,065 | INFO | Contratação 44477909000100-1-000383/2025 salva com ID 142
+2026-12-26 17:17:11,949 | INFO | Contratação 48031918000124-1-000937/2025 salva com ID 143
+2026-12-26 17:17:14,933 | INFO | Contratação 46374500000194-1-003480/2025 salva com ID 144
+2026-12-26 17:17:17,936 | INFO | Contratação 46377800000127-1-001792/2025 salva com ID 145
+2026-12-26 17:17:22,122 | INFO | Contratação 00444232000139-1-000178/2025 salva com ID 146
+2026-12-26 17:17:25,036 | INFO | Contratação 46377800000127-1-001793/2025 salva com ID 147
+2026-12-26 17:18:02,511 | INFO | Contratação 00394452000103-1-009823/2025 salva com ID 148
+2026-12-26 17:18:13,278 | INFO | Contratação 46377800000127-1-001794/2025 salva com ID 149
+2026-12-26 17:18:21,402 | INFO | Contratação 00509968000148-1-001203/2025 salva com ID 150
+2026-12-26 17:18:21,424 | INFO | Progresso da pagina 15 salvo.
+2026-12-26 17:18:23,593 | INFO | Iniciando processamento da página 16
+2026-12-26 17:18:51,594 | INFO | Contratação 48031918000124-1-000938/2025 salva com ID 151
+2026-12-26 17:18:54,567 | INFO | Contratação 10882594000165-1-000109/2025 salva com ID 152
+2026-12-26 17:18:57,643 | INFO | Contratação 46374500000194-1-003481/2025 salva com ID 153
+2026-12-26 17:19:12,547 | INFO | Contratação 51885242000140-1-000396/2025 salva com ID 154
+2026-12-26 17:19:15,441 | INFO | Contratação 46374500000194-1-003482/2025 salva com ID 155
+2026-12-26 17:19:18,357 | INFO | Contratação 48031918000124-1-000939/2025 salva com ID 156
+2026-12-26 17:19:21,301 | INFO | Contratação 21278214000102-1-000006/2025 salva com ID 157
+2026-12-26 17:19:24,385 | INFO | Contratação 46068425000133-1-000936/2025 salva com ID 158
+2026-12-26 17:19:31,261 | INFO | Contratação 24082016000159-1-000194/2025 salva com ID 159
+2026-12-26 17:20:18,032 | INFO | Contratação 15126437000305-1-000600/2025 salva com ID 160
+2026-12-26 17:20:18,043 | INFO | Progresso da pagina 16 salvo.
+2026-12-26 17:20:19,207 | INFO | Iniciando processamento da página 17
+2026-12-26 17:20:20,630 | INFO | Contratação 00000368000150-1-000036/2025 salva com ID 161
+2026-12-26 17:21:18,691 | INFO | Contratação 96291141000180-1-001853/2025 salva com ID 162
+2026-12-26 17:21:22,487 | INFO | Contratação 52030830000165-1-000043/2025 salva com ID 163
+2026-12-26 17:21:27,634 | INFO | Contratação 13864377000130-1-000709/2025 salva com ID 164
+2026-12-26 17:21:32,121 | INFO | Contratação 44477909000100-1-000384/2025 salva com ID 165
+2026-12-26 17:21:41,574 | INFO | Contratação 00394452000103-1-009825/2025 salva com ID 166
+2026-12-26 17:21:43,982 | INFO | Contratação 46137410000180-1-000242/2025 salva com ID 167
+2026-12-26 17:22:21,983 | INFO | Contratação 00955107000193-1-000081/2025 salva com ID 168
+2026-12-26 17:22:30,309 | INFO | Contratação 46694139000183-1-000417/2025 salva com ID 169
+2026-12-26 17:22:32,482 | INFO | Contratação 46643482000107-1-000027/2025 salva com ID 170
+2026-12-26 17:22:32,500 | INFO | Progresso da pagina 17 salvo.
+2026-12-26 17:22:34,761 | INFO | Iniciando processamento da página 18
+2026-12-26 17:22:42,048 | INFO | Contratação 45227337000174-1-000023/2025 salva com ID 171
+2026-12-26 17:22:44,013 | INFO | Contratação 45323474000102-1-000045/2025 salva com ID 172
+2026-12-26 17:22:56,118 | INFO | Contratação 47563739000175-1-000104/2025 salva com ID 173
+2026-12-26 17:23:00,604 | INFO | Contratação 46227849000101-1-000018/2025 salva com ID 174
+2026-12-26 17:23:06,737 | INFO | Contratação 46523031000128-1-000087/2025 salva com ID 175
+2026-12-26 17:23:12,652 | INFO | Contratação 46227849000101-1-000019/2025 salva com ID 176
+2026-12-26 17:23:18,428 | INFO | Contratação 46227849000101-1-000020/2025 salva com ID 177
+2026-12-26 17:23:22,382 | INFO | Contratação 46151718000180-1-000248/2025 salva com ID 178
+2026-12-26 17:23:24,702 | INFO | Contratação 67995027000132-1-000132/2025 salva com ID 179
+2026-12-26 17:23:26,733 | INFO | Contratação 58200015000183-1-000262/2025 salva com ID 180
+2026-12-26 17:23:26,753 | INFO | Progresso da pagina 18 salvo.
+2026-12-26 17:23:29,386 | INFO | Iniciando processamento da página 19
+2026-12-26 17:25:00,443 | INFO | Contratação 46227849000101-1-000021/2025 salva com ID 181
+2026-12-26 17:25:01,128 | INFO | Contratação 44483444000109-1-000185/2025 salva com ID 182
+2026-12-26 17:25:02,684 | INFO | Contratação 49677917000114-1-000009/2025 salva com ID 183
+2026-12-26 17:25:03,380 | INFO | Contratação 46231890000143-1-000178/2025 salva com ID 184
+2026-12-26 17:25:11,220 | INFO | Contratação 45370707000128-1-000038/2025 salva com ID 185
+2026-12-26 17:25:12,307 | INFO | Contratação 46578498000175-1-000091/2025 salva com ID 186
+2026-12-26 17:25:26,753 | INFO | Contratação 44239770000167-1-000055/2025 salva com ID 187
+2026-12-26 17:25:30,829 | INFO | Contratação 46634291000170-1-000284/2025 salva com ID 188
+2026-12-26 17:25:31,510 | INFO | Contratação 44873396000157-1-000011/2025 salva com ID 189
+2026-12-26 17:25:32,686 | INFO | Contratação 46523197000144-1-000095/2025 salva com ID 190
+2026-12-26 17:25:32,693 | INFO | Progresso da pagina 19 salvo.
+2026-12-26 17:25:33,368 | INFO | Iniciando processamento da página 20
+2026-12-26 17:25:37,169 | INFO | Contratação 46634291000170-1-000285/2025 salva com ID 191
+2026-12-26 17:25:37,803 | INFO | Contratação 56900848000121-1-000080/2025 salva com ID 192
+2026-12-26 17:25:39,092 | INFO | Contratação 45093663000136-1-000043/2025 salva com ID 193
+2026-12-26 17:25:44,118 | INFO | Contratação 46634085000160-1-000082/2025 salva com ID 194
+2026-12-26 17:25:54,516 | INFO | Contratação 45359973000150-1-000095/2025 salva com ID 195
+2026-12-26 17:25:55,234 | INFO | Contratação 45370707000128-1-000039/2025 salva com ID 196
+2026-12-26 17:25:58,485 | INFO | Contratação 45299104000187-1-000082/2025 salva com ID 197
+2026-12-26 17:26:18,064 | INFO | Contratação 72962806000171-1-000029/2025 salva com ID 198
+2026-12-26 17:26:22,444 | INFO | Contratação 45741659000137-1-000049/2025 salva com ID 199
+2026-12-26 17:26:24,522 | INFO | Contratação 46231890000143-1-001057/2024 salva com ID 200
+2026-12-26 17:26:24,537 | INFO | Progresso da pagina 20 salvo.
+2026-12-26 17:26:25,473 | INFO | Iniciando processamento da página 21
+2026-12-26 17:26:45,344 | INFO | Contratação 46634291000170-1-000287/2025 salva com ID 201
+2026-12-26 17:26:55,092 | INFO | Contratação 45370707000128-1-000040/2025 salva com ID 202
+2026-12-26 17:26:57,625 | INFO | Contratação 46634291000170-1-000288/2025 salva com ID 203
+2026-12-26 17:27:00,028 | INFO | Contratação 46137410000180-1-000243/2025 salva com ID 204
+2026-12-26 17:27:40,762 | INFO | Contratação 46599809000182-1-000262/2025 salva com ID 205
+2026-12-26 17:27:42,155 | INFO | Contratação 46523270000188-1-000114/2025 salva com ID 206
+2026-12-26 17:27:42,934 | INFO | Contratação 46634432000155-1-000141/2025 salva com ID 207
+2026-12-26 17:27:43,655 | INFO | Contratação 72962806000171-1-000030/2025 salva com ID 208
+2026-12-26 17:27:46,072 | INFO | Contratação 54710595000106-1-000013/2025 salva com ID 209
+2026-12-26 17:28:10,983 | INFO | Contratação 68020916000147-1-000091/2025 salva com ID 210
+2026-12-26 17:28:10,993 | INFO | Progresso da pagina 21 salvo.
+2026-12-26 17:28:12,121 | INFO | Iniciando processamento da página 22
+2026-12-26 17:30:32,308 | INFO | Contratação 01576782000174-1-000081/2025 salva com ID 211
+2026-12-26 17:30:33,316 | INFO | Contratação 56900848000121-1-000081/2025 salva com ID 212
+2026-12-26 17:30:34,501 | INFO | Contratação 60123072000158-1-000039/2025 salva com ID 213
+2026-12-26 17:30:35,574 | INFO | Contratação 68020916000147-1-000092/2025 salva com ID 214
+2026-12-26 17:30:37,190 | INFO | Contratação 58200015000183-1-000264/2025 salva com ID 215
+2026-12-26 17:30:39,803 | INFO | Contratação 46523270000188-1-000115/2025 salva com ID 216
+2026-12-26 17:30:40,421 | INFO | Contratação 68020916000147-1-000093/2025 salva com ID 217
+2026-12-26 17:30:41,107 | INFO | Contratação 44428506000171-1-000059/2025 salva com ID 218
+2026-12-26 17:30:46,786 | INFO | Contratação 45547403000193-1-000064/2025 salva com ID 219
+2026-12-26 17:30:49,231 | INFO | Contratação 46634291000170-1-000289/2025 salva com ID 220
+2026-12-26 17:30:49,240 | INFO | Progresso da pagina 22 salvo.
+2026-12-26 17:30:50,345 | INFO | Iniciando processamento da página 23
+2026-12-26 17:30:57,655 | INFO | Contratação 46634291000170-1-000290/2025 salva com ID 221
+2026-12-26 17:30:58,272 | INFO | Contratação 46710422000151-1-000564/2025 salva com ID 222
+2026-12-26 17:31:06,644 | INFO | Contratação 45370707000128-1-000041/2025 salva com ID 223
+2026-12-26 17:31:07,224 | INFO | Contratação 46710422000151-1-000565/2025 salva com ID 224
+2026-12-26 17:31:07,850 | INFO | Contratação 46189718000179-1-000104/2025 salva com ID 225
+2026-12-26 17:31:09,126 | INFO | Contratação 45226214000119-1-000156/2025 salva com ID 226
+2026-12-26 17:31:14,693 | INFO | Contratação 46588950000180-1-000300/2025 salva com ID 227
+2026-12-26 17:31:16,529 | INFO | Contratação 46588950000180-1-000301/2025 salva com ID 228
+2026-12-26 17:31:17,183 | INFO | Contratação 45699626000176-1-000169/2025 salva com ID 229
+2026-12-26 17:31:18,382 | INFO | Contratação 52356268000245-1-000018/2025 salva com ID 230
+2026-12-26 17:31:18,387 | INFO | Progresso da pagina 23 salvo.
+2026-12-26 17:31:19,311 | INFO | Iniciando processamento da página 24
+2026-12-26 17:31:26,424 | INFO | Contratação 52356268000245-1-000019/2025 salva com ID 231
+2026-12-26 17:31:33,230 | INFO | Contratação 48664304000180-1-000073/2025 salva com ID 232
+2026-12-26 17:31:34,404 | INFO | Contratação 46634473000141-1-000087/2025 salva com ID 233
+2026-12-26 17:31:37,829 | INFO | Contratação 52561214000130-1-000338/2024 salva com ID 234
+2026-12-26 17:31:43,443 | INFO | Contratação 45345899000112-1-000057/2025 salva com ID 235
+2026-12-26 17:31:44,111 | INFO | Contratação 46680500000112-1-000128/2025 salva com ID 236
+2026-12-26 17:31:45,980 | INFO | Contratação 46341038000129-1-000212/2025 salva com ID 237
+2026-12-26 17:32:02,174 | INFO | Contratação 45944428000120-1-000090/2025 salva com ID 238
+2026-12-26 17:32:04,654 | INFO | Contratação 46341038000129-1-000213/2025 salva com ID 239
+2026-12-26 17:32:05,932 | INFO | Contratação 46523270000188-1-000116/2025 salva com ID 240
+2026-12-26 17:32:05,939 | INFO | Progresso da pagina 24 salvo.
+2026-12-26 17:32:08,267 | INFO | Iniciando processamento da página 25
+2026-12-26 17:32:16,635 | INFO | Contratação 46578498000175-1-000092/2025 salva com ID 241
+2026-12-26 17:32:17,828 | INFO | Contratação 46578498000175-1-000093/2025 salva com ID 242
+2026-12-26 17:32:18,647 | INFO | Contratação 46578498000175-1-000094/2025 salva com ID 243
+2026-12-26 17:32:19,457 | INFO | Contratação 46578498000175-1-000095/2025 salva com ID 244
+2026-12-26 17:32:20,963 | INFO | Contratação 43465459000173-1-000604/2025 salva com ID 245
+2026-12-26 17:32:21,655 | INFO | Contratação 44723740000121-1-000022/2025 salva com ID 246
+2026-12-26 17:32:23,795 | INFO | Contratação 44723740000121-1-000023/2025 salva com ID 247
+2026-12-26 17:32:24,435 | INFO | Contratação 43465459000173-1-000605/2025 salva com ID 248
+2026-12-26 17:32:30,202 | INFO | Contratação 46588950000180-1-000303/2025 salva com ID 249
+2026-12-26 17:32:35,716 | INFO | Contratação 43465459000173-1-000606/2025 salva com ID 250
+2026-12-26 17:32:35,725 | INFO | Progresso da pagina 25 salvo.
+2026-12-26 17:32:36,571 | INFO | Iniciando processamento da página 26
+2026-12-26 17:32:41,385 | INFO | Contratação 46596151000155-1-000638/2025 salva com ID 251
+2026-12-26 17:32:42,011 | INFO | Contratação 45774064000188-1-000106/2025 salva com ID 252
+2026-12-26 17:32:43,199 | INFO | Contratação 45725355000186-1-000012/2025 salva com ID 253
+2026-12-26 17:32:44,439 | INFO | Contratação 46634085000160-1-000083/2025 salva com ID 254
+2026-12-26 17:32:47,843 | INFO | Contratação 52561214000130-1-000046/2025 salva com ID 255
+2026-12-26 17:32:48,470 | INFO | Contratação 46341038000129-1-000214/2025 salva com ID 256
+2026-12-26 17:33:24,561 | INFO | Contratação 46585964000140-1-000079/2025 salva com ID 257
+2026-12-26 17:33:25,186 | INFO | Contratação 46634069000178-1-000060/2025 salva com ID 258
+2026-12-26 17:33:25,812 | INFO | Contratação 46668596000101-1-000073/2025 salva com ID 259
+2026-12-26 17:33:26,990 | INFO | Contratação 45281144000100-1-000103/2025 salva com ID 260
+2026-12-26 17:33:26,998 | INFO | Progresso da pagina 26 salvo.
+2026-12-26 17:33:27,864 | INFO | Iniciando processamento da página 27
+2026-12-26 17:33:28,477 | INFO | Contratação 46588950000180-1-000304/2025 salva com ID 261

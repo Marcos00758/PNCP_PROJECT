@@ -15,7 +15,7 @@ limite_pagina = 1
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
-    handlers=[logging.FileHandler("coleta.log", encoding="utf-8"), logging.StreamHandler()])
+    handlers=[logging.FileHandler("logs/coleta.log", mode="a", encoding="utf-8"), logging.StreamHandler()])
 
 try:
     cursor = conn.cursor()
@@ -25,7 +25,7 @@ try:
     while True:
         try:
             dados_pagina = pncp.buscar_pagina_contratacao(pagina)
-            limite_pagina = min(dados_pagina["totalPaginas"], 5)
+            limite_pagina = min(dados_pagina["totalPaginas"], 30)
         except rqs.RequestException:
             logging.exception("Falha ao bucar a pagina %s pela API", pagina)
             raise
