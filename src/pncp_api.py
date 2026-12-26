@@ -1,6 +1,7 @@
 import requests as rqs
-import pipeline
-import transformacao
+from src import pipeline
+from src import transformacao
+import time
 
 pagina = 1
 params_publicacao = {"dataInicial": 20250501,
@@ -8,9 +9,11 @@ params_publicacao = {"dataInicial": 20250501,
                      "codigoModalidadeContratacao": 6,
                      "uf": "SP",
                      "pagina": pagina}
+tupla_params_publicacao = (params_publicacao["uf"], params_publicacao["dataInicial"], params_publicacao["dataFinal"],
+                           params_publicacao["codigoModalidadeContratacao"])
 
 
-def buscar_pagina_contratacao(pagina: int) -> dict:
+def buscar_pagina_contratacao(pagina: int, count: int = 0) -> dict:
     """Request for the PNCP API all procurements of a specific page filtred by params_publicacao.
 
     Parameters
@@ -32,14 +35,26 @@ def buscar_pagina_contratacao(pagina: int) -> dict:
     params_publicacao["pagina"] = pagina
     try:
         response = rqs.get(url_contratacao, params=params_publicacao, timeout=10)
-        response.raise_for_status()
-        dados_publicacao = response.json() 
-    except rqs.RequestException as erro:
-        raise rqs.RequestException(f"Chamado da página {pagina} gerou o erro {erro}") from erro
-        
-    return dados_publicacao
+        codigo = response.status_code
 
-def buscar_itens_contratacao(cnpj: str, ano: int, sequencial: int) -> dict:
+        if codigo == 429:
+            if count >=2: 
+                response.raise_for_status()
+
+            time.sleep(2 ** (count+1))
+            return buscar_pagina_contratacao(pagina, count+1)
+
+        response.raise_for_status()
+        return response.json() 
+
+    except rqs.exceptions.Timeout:
+        if count >=2:
+            raise
+
+        time.sleep(2 ** (count+1))
+        return buscar_pagina_contratacao(pagina, count + 1)
+
+def buscar_itens_contratacao(cnpj: str, ano: int, sequencial: int) -> list:
     """Request all items from a specific procurement from the PNCP API.
 
     Parameters
@@ -63,16 +78,37 @@ def buscar_itens_contratacao(cnpj: str, ano: int, sequencial: int) -> dict:
     """
 
     url_itens = f"https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/compras/{ano}/{sequencial}/itens"
-    try:
-        response = rqs.get(url_itens, timeout=10)
-        response.raise_for_status()
-        dados_itens = response.json()
-    except rqs.RequestException as erro:
-        raise rqs.RequestException(f"Chamado de itens do cnpj {cnpj}, ano {ano} e sequencial {sequencial} gerou o erro {erro}") from erro
+    total_itens = []
+    pagina = 1
+    while True:
+        for tentativa in range(3):
+            try:
+                response = rqs.get(url_itens,params={"pagina": pagina, "tamanhoPagina": 50} ,timeout=10)
+                codigo = response.status_code
+                if codigo == 429:
+                    if tentativa == 2:
+                        response.raise_for_status()
+                    time.sleep(2 ** (tentativa+1))
+                    continue
+                response.raise_for_status()
+                break
+            except rqs.exceptions.Timeout:
+                if tentativa == 2:
+                    raise
+                time.sleep(2 ** (tentativa+1))
+                continue
+        else:
+            raise RuntimeError("Nenhuma tentativa com sucesso.")
+            
+        dados = response.json() 
+        total_itens.extend(dados)
 
-    return dados_itens
+        if len(dados) < 50:
+            break
+        pagina += 1
+    return total_itens
 
-def buscar_resultado_itens(cnpj: str, ano: int, sequencial: int, numero_item: int)-> dict:
+def buscar_resultado_itens(cnpj: str, ano: int, sequencial: int, numero_item: int, count:int = 0)-> list:
     """Request the results of a specific procurement item.
 
     Parameters
@@ -99,13 +135,24 @@ def buscar_resultado_itens(cnpj: str, ano: int, sequencial: int, numero_item: in
     url_resultado = f"https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/compras/{ano}/{sequencial}/itens/{numero_item}/resultados"
     try:
         response = rqs.get(url_resultado, timeout=10)
+        codigo = response.status_code
+
+        if codigo == 429:
+            if count >=2: 
+                response.raise_for_status()
+
+            time.sleep(2 ** (count+1))
+            return buscar_resultado_itens(cnpj, ano, sequencial, numero_item, count+1)
+        
         response.raise_for_status()
-        dados_resultado = response.json()
-    except rqs.RequestException as erro:
-        raise rqs.RequestException(f"Chamado de resultado referente ao cnpj {cnpj}, ano {ano} \
-            ,sequencial {sequencial} e numero do item {numero_item} gerou o erro {erro}") from erro
-    
-    return dados_resultado
+        return response.json() 
+        
+    except rqs.exceptions.Timeout:
+        if count >=2:
+            raise
+
+        time.sleep(2 ** (count+1))
+        return buscar_resultado_itens(cnpj, ano, sequencial, numero_item, count+1)
 
 def coletar_contratacao_completa(cursor, contratacao:dict)-> int:
     """docstring"""
@@ -116,13 +163,13 @@ def coletar_contratacao_completa(cursor, contratacao:dict)-> int:
     ano = contratacao_dados["ano"]
     sequencial = contratacao_dados["sequencial"]
     dados_itens = buscar_itens_contratacao(cnpj, ano, sequencial)
-    itens = dados_itens["itens"]
     resultados_por_item = {}
-    for item in itens:
+    for item in dados_itens:
         numero_item = item["numeroItem"]
+        if item.get("temResultado") is False:
+            resultados_por_item[numero_item] = []
+            continue
         dados_resultados = buscar_resultado_itens(cnpj, ano, sequencial, numero_item) 
-        resultados_por_item[numero_item] = dados_resultados["listaResultados"]
-    contratacao_id = pipeline.salvar_contratacao_completa(cursor, contratacao, itens, resultados_por_item)
+        resultados_por_item[numero_item] = dados_resultados
+    contratacao_id = pipeline.salvar_contratacao_completa(cursor, contratacao, dados_itens, resultados_por_item)
     return contratacao_id
-
-

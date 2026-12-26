@@ -1,5 +1,5 @@
-import transformacao
-import db
+from src import transformacao
+from src import db
 
 def salvar_orgao(cursor, contratacao:dict)-> int:
     """Save a procurement and its organization into the database."""

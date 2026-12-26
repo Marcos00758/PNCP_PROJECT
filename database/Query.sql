@@ -1,5 +1,14 @@
 PRAGMA foreign_keys = ON;
 
+When just a good metric isn't enough
+Last Tuesday, Rafael presented the results of a model developed to identify fraudulent transactions. His Team had worked on the project for three months and had reached a superior accuracy than the previous model used by the company.
+Although the first results were promising, the analysts realised that the new model misclassified a lot of correct transactions as fraudulent. It could generate desnecessary costs and negatively affect customers experience.
+Over the meeting, one of the directors asked how much it would cost to deploy the model and if it would be possible to improve the accuracy without compromising the model's performance.
+Rafael explained that there wasn't enough evidence to guarantee an improvement. He recommended fitting the model and evalluating its results across different groups before deploying it.
+The diretor agreed to postpone the decision until the further week, since the team presented a thorough report about the risks and possible implementation benefits.
+Rafael was satisfied because he managed to defend his recommendation, recognized the model limitations and demontrated that a better metric didn't necessarily mean better results for the company.
+
+parte b
 CREATE TABLE orgao (
     id INTEGER PRIMARY KEY,
     cnpj TEXT NOT NULL UNIQUE,
@@ -90,9 +99,16 @@ CREATE TABLE resultado (
 
 CREATE TABLE progresso (
     id INTEGER PRIMARY KEY,
-    uf TEXT NOT NULL UNIQUE,
+    uf TEXT NOT NULL,
     data_inicial INTEGER NOT NULL,
     data_final INTEGER NOT NULL,
-    codigo_modalidade_contratacao TEXT NOT NULL,
-    pagina INTEGER NOT NULL
+    codigo_modalidade_contratacao INTEGER NOT NULL,
+    ultima_pagina INTEGER NOT NULL,
+
+    UNIQUE (
+        uf,
+        data_inicial,
+        data_final,
+        codigo_modalidade_contratacao
+    )
 );
