@@ -135,3 +135,27 @@ def obter_ou_inserir_resultado(cursor, item_id:int, fornecedor_id:int, sequencia
                                  valor_unitario_homologado_centavos, valor_total_homologado_centavos,
                                    percentual_desconto, data_resultado, situacao_resultado_id, situacao_resultado_nome)
     return resultado
+
+def buscar_progresso_coleta(cursor, uf:str, data_inicial:int, data_final:int, 
+                            codigo_modalidade_contratacao: int)-> int:
+    cursor.execute("""SELECT ultima_pagina FROM progresso WHERE uf = ? AND data_inicial = ? AND 
+                   data_final = ? AND codigo_modalidade_contratacao = ?""", (uf, data_inicial, data_final,
+                                                                             codigo_modalidade_contratacao))
+    resultado = cursor.fetchone()
+    if resultado is None:
+        return 1
+    return resultado[0] + 1
+
+def atualizar_progresso_coleta(cursor, uf:str, data_inicial:int, data_final:int, 
+                            codigo_modalidade_contratacao: int, ultima_pagina: int)->None:
+    cursor.execute("""SELECT ultima_pagina FROM progresso WHERE uf = ? AND data_inicial = ? AND 
+                   data_final = ? AND codigo_modalidade_contratacao = ?""", (uf, data_inicial, data_final,
+                                                                             codigo_modalidade_contratacao))
+    if cursor.fetchone() is None:
+        cursor.execute("""INSERT INTO progresso (uf, data_inicial, data_final, 
+        codigo_modalidade_contratacao, ultima_pagina) VALUES (?,?,?,?,?)""", (uf, data_inicial, data_final,
+                                                                              codigo_modalidade_contratacao, ultima_pagina))
+    else:
+        cursor.execute("""UPDATE progresso SET ultima_pagina = ? WHERE uf = ? AND data_inicial = ? AND 
+                   data_final = ? AND codigo_modalidade_contratacao = ?""", (ultima_pagina, uf, data_inicial, data_final,
+                                                                             codigo_modalidade_contratacao))

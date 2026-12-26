@@ -4,13 +4,13 @@ import requests as rqs
 import sqlite3 as sql
 import logging
 
-MODO_TESTE = True
+MODO_TESTE = False
 conn = sql.connect(r"C:\Users\cida3\OneDrive\Documentos\ProjetoGoverno\database\pncp.sqlite3")
 
 conn.execute("PRAGMA foreign_keys = ON;")
 
-LIMITE_CONTRATACOES = 3
-LIMITE_PAGINA = 15
+LIMITE_CONTRATACOES = None
+limite_pagina = 1
 
 logging.basicConfig(
     level=logging.INFO,
@@ -20,11 +20,12 @@ logging.basicConfig(
 try:
     cursor = conn.cursor()
     pagina_inicial = db.buscar_progresso_coleta(cursor, *pncp.tupla_params_publicacao)
+    pagina = pagina_inicial
     houve_falha = False
-    for pagina in range(pagina_inicial, LIMITE_PAGINA + 1):
-
+    while True:
         try:
             dados_pagina = pncp.buscar_pagina_contratacao(pagina)
+            limite_pagina = min(dados_pagina["totalPaginas"], 5)
         except rqs.RequestException:
             logging.exception("Falha ao bucar a pagina %s pela API", pagina)
             raise
@@ -54,6 +55,9 @@ try:
             db.atualizar_progresso_coleta(cursor, *pncp.tupla_params_publicacao, pagina)
             conn.commit()
             logging.info("Progresso da pagina %s salvo.", pagina)
+        if pagina >= limite_pagina:
+            break
+        pagina += 1
 finally:
     conn.close()
     logging.info("Execução da coleta encerrada.")

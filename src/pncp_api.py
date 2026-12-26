@@ -12,6 +12,8 @@ params_publicacao = {"dataInicial": 20250501,
 tupla_params_publicacao = (params_publicacao["uf"], params_publicacao["dataInicial"], params_publicacao["dataFinal"],
                            params_publicacao["codigoModalidadeContratacao"])
 
+INTERVALO_REQUISICAO = 0.2
+
 
 def buscar_pagina_contratacao(pagina: int, count: int = 0) -> dict:
     """Request for the PNCP API all procurements of a specific page filtred by params_publicacao.
@@ -34,6 +36,7 @@ def buscar_pagina_contratacao(pagina: int, count: int = 0) -> dict:
     url_contratacao = "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao"
     params_publicacao["pagina"] = pagina
     try:
+        time.sleep(INTERVALO_REQUISICAO)
         response = rqs.get(url_contratacao, params=params_publicacao, timeout=10)
         codigo = response.status_code
 
@@ -47,7 +50,7 @@ def buscar_pagina_contratacao(pagina: int, count: int = 0) -> dict:
         response.raise_for_status()
         return response.json() 
 
-    except rqs.exceptions.Timeout:
+    except (rqs.exceptions.Timeout, rqs.exceptions.ConnectionError):
         if count >=2:
             raise
 
@@ -83,6 +86,7 @@ def buscar_itens_contratacao(cnpj: str, ano: int, sequencial: int) -> list:
     while True:
         for tentativa in range(3):
             try:
+                time.sleep(INTERVALO_REQUISICAO)
                 response = rqs.get(url_itens,params={"pagina": pagina, "tamanhoPagina": 50} ,timeout=10)
                 codigo = response.status_code
                 if codigo == 429:
@@ -92,7 +96,7 @@ def buscar_itens_contratacao(cnpj: str, ano: int, sequencial: int) -> list:
                     continue
                 response.raise_for_status()
                 break
-            except rqs.exceptions.Timeout:
+            except (rqs.exceptions.Timeout, rqs.exceptions.ConnectionError):
                 if tentativa == 2:
                     raise
                 time.sleep(2 ** (tentativa+1))
@@ -134,6 +138,7 @@ def buscar_resultado_itens(cnpj: str, ano: int, sequencial: int, numero_item: in
     """
     url_resultado = f"https://pncp.gov.br/api/pncp/v1/orgaos/{cnpj}/compras/{ano}/{sequencial}/itens/{numero_item}/resultados"
     try:
+        time.sleep(INTERVALO_REQUISICAO)
         response = rqs.get(url_resultado, timeout=10)
         codigo = response.status_code
 
@@ -147,7 +152,7 @@ def buscar_resultado_itens(cnpj: str, ano: int, sequencial: int, numero_item: in
         response.raise_for_status()
         return response.json() 
         
-    except rqs.exceptions.Timeout:
+    except (rqs.exceptions.Timeout, rqs.exceptions.ConnectionError):
         if count >=2:
             raise
 
