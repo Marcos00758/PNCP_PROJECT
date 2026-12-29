@@ -1,7 +1,30 @@
+"""Normaliza textos e unidades e extrai medidas para análise de itens.
+
+As funções retornam novos valores e não modificam o banco.
+A padronização textual não garante equivalência comercial entre produtos.
+"""
+
 import unicodedata
 import re
 
 def remover_acentos(texto:str)-> str:
+    """Remover marcas combinantes após decomposição Unicode NFD.
+
+    Parameters
+    ----------
+    texto : str
+        Texto a processar; a função espera uma string, não None.
+
+    Returns
+    -------
+    str
+        Texto sem as marcas combinantes, preservando caixa e espaços.
+
+    Notes
+    -----
+    Não remove todos os caracteres não ASCII nem converte sobrescritos como ².
+    Não modifica o texto original.
+    """
     texto = unicodedata.normalize("NFD", texto)
 
     texto = "".join(
@@ -12,7 +35,24 @@ def remover_acentos(texto:str)-> str:
 
 
 def normalizar_unidade_medida(texto: str) -> str:
-    """Standardize known unit aliases while preserving package sizes and unknown units."""
+    """Padronizar uma unidade por limpeza textual e equivalências conhecidas.
+
+    Parameters
+    ----------
+    texto : str
+        Texto a processar; a função espera uma string, não None.
+
+    Returns
+    -------
+    str
+        Rótulo padronizado ou texto limpo quando não houver correspondência.
+
+    Notes
+    -----
+    Remove acentos, converte para minúsculas e reduz espaços consecutivos.
+    O dicionário compara o rótulo inteiro: capacidades de embalagens
+    são preservadas. Não converte quantidades ou preços.
+    """
     texto = remover_acentos(texto).strip().lower()
     texto = re.sub(r"\s+", " ", texto)
 
@@ -85,12 +125,85 @@ def normalizar_unidade_medida(texto: str) -> str:
         "mes / meses": "mes",
     }
 
+    # A correspondência é do rótulo inteiro: não remover capacidades como "ampola 5,00 ml".
     return correspondencias.get(texto, texto)
 
 def normalizar_texto(texto:str)-> str:
+    """Limpar uma descrição e separar números de unidades reconhecidas.
+
+    Parameters
+    ----------
+    texto : str
+        Texto a processar; a função espera uma string, não None.
+
+    Returns
+    -------
+    str
+        Texto sem acentos, em minúsculas, com espaços normalizados.
+
+    Notes
+    -----
+    Insere um espaço entre dígito e unidade reconhecida pela expressão
+    regular. Não expande abreviações nem garante identidade de produtos.
+    """
     texto = remover_acentos(texto)
     texto = texto.strip().lower()
     texto = re.sub(
-        r"(\d)\s*(kg|mg|mcg|g|ml|l|mm|cm|m|t|ton)\b",
+        r"(\d)\s*(kg|mg|mcg|g|ml|l|mm|cm|m|t|ton|m2|m²|m3|m³)\b",
         r"\1 \2",texto)
+    texto = re.sub(r"\s+", " ", texto)
     return texto
+
+def tokenizar(texto:str)-> list[str]:
+    """Normalizar uma descrição e separá-la pelos espaços.
+
+    Parameters
+    ----------
+    texto : str
+        Texto a processar; a função espera uma string, não None.
+
+    Returns
+    -------
+    list of str
+        Tokens em ordem de ocorrência; texto vazio gera uma lista vazia.
+
+    Notes
+    -----
+    Usa normalizar_texto. Pontuação não é removida e tokens repetidos são mantidos.
+    """
+    texto = normalizar_texto(texto)
+    tokens = texto.split()
+    return tokens
+
+def extrair_medidas(texto:str)-> list[tuple[str, str]]:
+    """Extrair pares de número e unidade presentes em uma descrição normalizada.
+
+    Parameters
+    ----------
+    texto : str
+        Texto a processar; a função espera uma string, não None.
+
+    Returns
+    -------
+    list of tuple of (str, str)
+        Pares em ordem de ocorrência, preservando repetições; [] se não houver medidas.
+
+    Notes
+    -----
+    Reconhece kg, mg, mcg, g, ml, l, mm, cm, m, t, ton, m2, m², m3 e m³.
+    Aceita milhares com vírgula (1,000,000.50) ou ponto (1.000.000,50),
+    além de inteiros e decimais simples. Números permanecem strings,
+    preservando os separadores; formatos ambíguos como 1,500 não são convertidos.
+    Não converte unidades, não interpreta frações ou intervalos e não
+    substitui uma análise semântica da descrição.
+    """
+    texto = normalizar_texto(texto)
+    padrao_medida = (
+        r"(?<![\d.,])"
+        r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|"
+        r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|"
+        r"\d+(?:[.,]\d+)?)"
+        r"\s*(kg|mg|mcg|g|ml|l|mm|cm|m|t|ton|m2|m²|m3|m³)\b"
+    )
+    medidas = re.findall(padrao_medida, texto)
+    return medidas

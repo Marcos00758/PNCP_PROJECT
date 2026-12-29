@@ -1,15 +1,68 @@
+"""Converte registros PNCP para os argumentos de persistência.
+
+Campos de identificação obrigatórios ausentes ou None geram ValueError.
+Campos opcionais usam get; valores monetários são convertidos para centavos.
+IDs internos são fornecidos separadamente pelo pipeline.
+"""
+
 def converter_valor_centavos(valor: int|float|None)->int|None:
+    """Converter um valor numérico em reais para centavos inteiros.
+
+    Parameters
+    ----------
+    valor : int or float or None
+        Valor monetário em reais; entradas não numéricas retornam None.
+
+    Returns
+    -------
+    int or None
+        int(round(valor * 100)) para int/float; None para os demais tipos.
+
+    Raises
+    ------
+    ValueError
+        Se um valor numérico não puder ser convertido, como NaN.
+    OverflowError
+        Se a conversão para inteiro receber infinito.
+
+    Notes
+    -----
+    Utiliza o arredondamento nativo de Python sobre ponto flutuante.
+    Strings numéricas não são convertidas; bool é aceito por ser subtipo de int.
+    Valores float não finitos não são tratados.
+    """
     if isinstance(valor, (int, float)):
         return int(round(valor*100))
     return None
 
 def extrair_orgao(contratacao: dict) -> dict:
-    """
-    Extract and normalize organization data
-    from a PNCP procurement record.
+    """Extrair os campos do órgão de um registro de contratação.
+
+    Parameters
+    ----------
+    contratacao : dict
+        Registro bruto de contratação retornado pelo PNCP.
+
+    Returns
+    -------
+    dict
+        Campos cnpj, razao_social, poder_id e esfera_id.
+
+    Raises
+    ------
+    ValueError
+        Se uma chave obrigatória estiver ausente ou seu valor for None.
+
+    Notes
+    -----
+    orgaoEntidade e seu cnpj são obrigatórios e não podem ser None.
+    Campos opcionais ausentes são retornados como None. Não grava no banco.
+    O registro deve possuir a estrutura de dicionários esperada;
+    a função não valida todos os tipos e formatos da resposta.
     """
     try:
         if contratacao["orgaoEntidade"] is None:
+            # Unifica a mensagem e o tratamento de campos obrigatórios nulos ou ausentes.
             raise KeyError("orgaoEntidade")
         cnpj = contratacao["orgaoEntidade"]["cnpj"]
         if cnpj is None:
@@ -25,7 +78,30 @@ def extrair_orgao(contratacao: dict) -> dict:
 
 
 def extrair_contratacao(contratacao: dict) -> dict:
-    """Extract and normalize procurement data from PNCP."""
+    """Extrair os campos da contratação e converter seus valores para centavos.
+
+    Parameters
+    ----------
+    contratacao : dict
+        Registro bruto de contratação retornado pelo PNCP.
+
+    Returns
+    -------
+    dict
+        Argumentos da contratação usados por db.py, sem orgao_id nem cursor.
+
+    Raises
+    ------
+    ValueError
+        Se uma chave obrigatória estiver ausente ou seu valor for None.
+
+    Notes
+    -----
+    anoCompra e sequencialCompra são obrigatórios e não podem ser None.
+    Campos opcionais ausentes são retornados como None. Não grava no banco.
+    O registro deve possuir a estrutura de dicionários esperada;
+    a função não valida todos os tipos e formatos da resposta.
+    """
     try:
         ano = contratacao["anoCompra"]
         if ano is None:
@@ -62,7 +138,30 @@ def extrair_contratacao(contratacao: dict) -> dict:
 
 
 def extrair_item(item: dict) -> dict:
-    """Extract and normalize procurement item data from PNCP."""
+    """Extrair os campos de um item e converter seus preços estimados para centavos.
+
+    Parameters
+    ----------
+    item : dict
+        Registro bruto de um item da contratação.
+
+    Returns
+    -------
+    dict
+        Argumentos do item usados por db.py, sem contratacao_id nem cursor.
+
+    Raises
+    ------
+    ValueError
+        Se uma chave obrigatória estiver ausente ou seu valor for None.
+
+    Notes
+    -----
+    numeroItem é obrigatório e não pode ser None.
+    Campos opcionais ausentes são retornados como None. Não grava no banco.
+    O registro deve possuir a estrutura de dicionários esperada;
+    a função não valida todos os tipos e formatos da resposta.
+    """
     try:
         numero_item = item["numeroItem"]
         if numero_item is None:
@@ -89,7 +188,31 @@ def extrair_item(item: dict) -> dict:
 
 
 def extrair_resultado(resultado: dict) -> dict:
-    """Extract and normalize procurement item result data from PNCP."""
+    """Extrair os campos do resultado e converter seus preços homologados para centavos.
+
+    Parameters
+    ----------
+    resultado : dict
+        Registro bruto do resultado, incluindo os dados do fornecedor.
+
+    Returns
+    -------
+    dict
+        Argumentos do resultado usados por db.py, sem item_id, fornecedor_id ou cursor.
+
+    Raises
+    ------
+    ValueError
+        Se uma chave obrigatória estiver ausente ou seu valor for None.
+
+    Notes
+    -----
+    sequencialResultado é obrigatório e não pode ser None.
+    Quantidade e percentual de desconto são preservados sem conversão.
+    Campos opcionais ausentes são retornados como None. Não grava no banco.
+    O registro deve possuir a estrutura de dicionários esperada;
+    a função não valida todos os tipos e formatos da resposta.
+    """
     try:
         sequencial_resultado = resultado["sequencialResultado"]
         if sequencial_resultado is None:
@@ -118,7 +241,30 @@ def extrair_resultado(resultado: dict) -> dict:
 
 
 def extrair_fornecedor(resultado: dict) -> dict:
-    """Extract and normalize supplier data from a PNCP item result."""
+    """Extrair os dados do fornecedor presentes em um resultado de item.
+
+    Parameters
+    ----------
+    resultado : dict
+        Registro bruto do resultado, incluindo os dados do fornecedor.
+
+    Returns
+    -------
+    dict
+        Campos de fornecedor usados por db.py, sem cursor.
+
+    Raises
+    ------
+    ValueError
+        Se uma chave obrigatória estiver ausente ou seu valor for None.
+
+    Notes
+    -----
+    niFornecedor é obrigatório e não pode ser None.
+    Campos opcionais ausentes são retornados como None. Não grava no banco.
+    O registro deve possuir a estrutura de dicionários esperada;
+    a função não valida todos os tipos e formatos da resposta.
+    """
     try:
         ni_fornecedor = resultado["niFornecedor"]
         if ni_fornecedor is None:

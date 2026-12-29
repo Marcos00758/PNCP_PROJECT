@@ -1,3 +1,18 @@
+"""Executa a coleta paginada e registra seu progresso no SQLite.
+
+Executar da raiz do projeto com python -m src.main. Este módulo possui
+efeitos imediatos também ao ser importado: abre o banco configurado,
+configura logs e inicia consultas e gravações. O banco deve ter as tabelas
+necessárias e o diretório logs deve existir.
+
+Cada contratação bem-sucedida é confirmada separadamente. Falhas HTTP
+interrompem a execução; outras falhas de processamento são registradas
+e a coleta continua. O progresso só é salvo enquanto não houver falha de
+processamento e MODO_TESTE for False. MODO_TESTE não impede gravações de
+contratações; LIMITE_CONTRATACOES limita registros por página, não o total.
+A conexão é encerrada no bloco finally.
+"""
+
 from src import pncp_api as pncp
 from src import db
 import requests as rqs
@@ -25,7 +40,7 @@ try:
     while True:
         try:
             dados_pagina = pncp.buscar_pagina_contratacao(pagina)
-            limite_pagina = min(dados_pagina["totalPaginas"], 30)
+            limite_pagina = dados_pagina["totalPaginas"]
         except rqs.RequestException:
             logging.exception("Falha ao bucar a pagina %s pela API", pagina)
             raise
@@ -38,6 +53,7 @@ try:
             try:
                 contratacao_id = pncp.coletar_contratacao_completa(cursor, contratacao)
 
+                # Cada contratação é confirmada separadamente para preservar o trabalho já concluído.
                 conn.commit()
                 logging.info("Contratação %s salva com ID %s", identificador, contratacao_id)
 
@@ -49,6 +65,7 @@ try:
             except Exception as erro:
                 conn.rollback()
                 logging.exception("Falha ao processar contratação %s: %s", identificador, erro)
+                # A flag persiste nas páginas seguintes, impedindo avanço do progresso após uma falha.
                 houve_falha = True
                 continue
         if not houve_falha and not MODO_TESTE:
