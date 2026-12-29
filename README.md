@@ -103,6 +103,21 @@ dictionary, such as `unidade`/`und` to `un`, `amp` to `ampola` and
 matches the entire label, preserving differences such as `ampola 2,00 ml` and
 `ampola 5,00 ml`. It does not convert quantities or prices.
 
+`CONVERSAO_MEDIDAS` maps canonical unit labels to `(target_unit, factor)`.
+Normalize the source label with `normalizar_unidade_medida` before lookup,
+then multiply the numeric quantity by the factor. Mass uses `g`, volume `ml`
+(including `m3`), length `mm`, area `mm2`, and fixed-duration time `min`.
+For example, `kg` maps to `("g", 1000)` and `h` to `("min", 60)`.
+The dictionary covers all canonical labels produced by the alias dictionary,
+plus `mg`, `mcg`, `cm`, `mm` and the target `mm2` used in measurement handling.
+Months and commercial units such as boxes, ampoules and tablets retain their
+own unit with factor 1; package contents and calendar durations are not inferred.
+Smaller target units reduce common fractions but do not eliminate them: `mg`
+and `mcg` still yield fractions of a gram. The dictionary uses ordinary Python
+numeric factors and does not parse numeric strings, convert prices or apply
+conversions automatically in the existing functions. Unknown or capacity-bearing
+labels (such as `ampola 5,00 ml`) require explicit handling before conversion.
+
 `extrair_medidas` returns ordered `(number, unit)` string pairs from normalized
 text, preserving decimal separators and repeated measurements. It recognizes
 `kg`, `mg`, `mcg`, `g`, `ml`, `l`, `mm`, `cm`, `m`, `t`, `ton`, `m2`, `m²`,

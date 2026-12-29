@@ -7,6 +7,48 @@ A padronização textual não garante equivalência comercial entre produtos.
 import unicodedata
 import re
 
+
+# Usar normalizar_unidade_medida antes de consultar este dicionário.
+# quantidade_padronizada = quantidade_original * fator; preços não são convertidos aqui.
+CONVERSAO_MEDIDAS = {
+    # Massa em gramas. mg e mcg podem produzir frações de g.
+    "t": ("g", 1_000_000),
+    "kg": ("g", 1_000),
+    "g": ("g", 1),
+    "mg": ("g", 0.001),
+    "mcg": ("g", 0.000001),
+    # Volume em mililitros; não converter massa em volume sem conhecer a densidade.
+    "m3": ("ml", 1_000_000),
+    "l": ("ml", 1_000),
+    "ml": ("ml", 1),
+    # Comprimento e área são grandezas distintas, com fatores próprios.
+    "m": ("mm", 1_000),
+    "cm": ("mm", 10),
+    "mm": ("mm", 1),
+    "m2": ("mm2", 1_000_000),
+    "mm2": ("mm2", 1),
+    "h": ("min", 60),
+    "min": ("min", 1),
+    # Meses não têm duração fixa; as demais unidades não informam conteúdo da embalagem.
+    "mes": ("mes", 1),
+    "un": ("un", 1),
+    "ampola": ("ampola", 1),
+    "caixa": ("caixa", 1),
+    "comprimido": ("comprimido", 1),
+    "capsula": ("capsula", 1),
+    "dragea": ("dragea", 1),
+    "conjunto": ("conjunto", 1),
+    "frasco": ("frasco", 1),
+    "jogo": ("jogo", 1),
+    "pacote": ("pacote", 1),
+    "peca": ("peca", 1),
+    "folha": ("folha", 1),
+    "rolo": ("rolo", 1),
+    "seringa": ("seringa", 1),
+    "servico": ("servico", 1),
+}
+
+
 def remover_acentos(texto:str)-> str:
     """Remover marcas combinantes após decomposição Unicode NFD.
 
@@ -207,3 +249,33 @@ def extrair_medidas(texto:str)-> list[tuple[str, str]]:
     )
     medidas = re.findall(padrao_medida, texto)
     return medidas
+
+def converter_numero(valor: str) -> float | None:
+    valor = valor.strip()
+
+    # Identifica formatos potencialmente ambíguos
+    if re.fullmatch(r"\d{1,3}[.,]\d{3}", valor):
+        return None
+
+    # Aceita inteiros e decimais simples
+    if re.fullmatch(r"\d+(?:[.,]\d+)?", valor):
+        return float(valor.replace(",", "."))
+
+    return None
+
+def converter_medida(valor:str, unidade:str)->tuple[float, str]|None:
+    valor = converter_numero(valor)
+    if valor is None:
+        return None
+    unidade = normalizar_unidade_medida(unidade)
+    if unidade in CONVERSAO_MEDIDAS:
+        nova_unidade = CONVERSAO_MEDIDAS[unidade][0]
+        novo_valor = valor*CONVERSAO_MEDIDAS[unidade][1]
+        return (novo_valor, nova_unidade)
+    return None
+
+def padronizar_medidas(medidas: list[tuple[str, str]]) -> list[tuple[float, str] | None]:
+    resultado = []
+    for valor, unidade in medidas:
+        resultado.append(converter_medida(valor, unidade))
+    return resultado
