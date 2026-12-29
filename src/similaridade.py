@@ -26,18 +26,21 @@ def matriz_tfidf(descricoes: list[str]) -> pd.DataFrame:
     matriz = vectorizer.fit_transform(descricoes)
     nomes = vectorizer.get_feature_names_out()
     return pd.DataFrame(matriz.toarray(), columns=nomes, index=descricoes)
-def matriz_similaridade(descricoes: list[str], descricao_comparar: list[str]|None = None) -> pd.DataFrame:
+def matriz_similaridade(descricoes: list[str], descricao_comparar: list[str]|None = None,
+                        analyzer: str = "word", ngram_range: tuple[int, int] = (1, 1)) -> pd.DataFrame:
     vectorizer = TfidfVectorizer(
         tokenizer=str.split,
+        analyzer=analyzer,
+        ngram_range=ngram_range,
         token_pattern=None
     )
     matriz = vectorizer.fit_transform(descricoes)
     if descricao_comparar is not None:
         matriz_comparar = vectorizer.transform(descricao_comparar)
-        similaridade = cosine_similarity(matriz, matriz_comparar)
-        return pd.DataFrame(similaridade, columns=descricao_comparar, index=descricoes)
+        similaridade = cosine_similarity(matriz_comparar, matriz)
+        return pd.DataFrame(similaridade, index=descricao_comparar, columns=descricoes)
     similaridade = cosine_similarity(matriz)
-    return pd.DataFrame(similaridade, columns=descricoes, index=descricoes)
+    return pd.DataFrame(similaridade, index=descricoes, columns=descricoes)
 
 
 # descricoes = [
