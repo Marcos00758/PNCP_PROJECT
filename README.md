@@ -35,6 +35,14 @@ A result can contain information such as:
 
 ## Current database model
 
+`src/normalizacao.py` provides `normalizar_unidade_medida` for unit labels.
+It removes accents, converts text to lowercase, collapses whitespace and maps
+known aliases through a dictionary (for example, `unidade`/`und` to `un`,
+`amp` to `ampola`, and `metro quadrado`/`m²` to `m2`).
+Unrecognized labels are returned with only the basic text cleanup. Package
+sizes are preserved: `ampola 2,00 ml` and `ampola 5,00 ml` remain distinct.
+This function standardizes labels; it does not convert quantities or prices.
+
 The first version of the database is being designed with the following tables: orgao, contratacao, item, fornecedor, resultado.
 
 Internal integer IDs are used as primary keys.
