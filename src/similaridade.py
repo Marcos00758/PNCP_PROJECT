@@ -1,6 +1,7 @@
 from rapidfuzz.distance import Levenshtein
 from src import normalizacao
 import pandas as pd
+from itertools import combinations
 
 def similaridade_levenshtein(texto1: str, texto2: str) -> float:
     texto1_normalizado = normalizacao.normalizar_texto(texto1)
@@ -33,7 +34,7 @@ def matriz_similaridade(descricoes: list[str], descricao_comparar: list[str]|Non
         analyzer=analyzer,
         ngram_range=ngram_range,
         token_pattern=None
-    )
+    ) 
     matriz = vectorizer.fit_transform(descricoes)
     if descricao_comparar is not None:
         matriz_comparar = vectorizer.transform(descricao_comparar)
@@ -42,26 +43,17 @@ def matriz_similaridade(descricoes: list[str], descricao_comparar: list[str]|Non
     similaridade = cosine_similarity(matriz)
     return pd.DataFrame(similaridade, index=descricoes, columns=descricoes)
 
+def comparar_par(texto1: str, texto2: str, alpha: float = 0.5) -> dict[str, str|float]:
+    dicionario = {}
+    levenshtein = similaridade_levenshtein(texto1, texto2)
+    jaccard = similaridade_jaccard(texto1, texto2)
+    similaridade_textual = levenshtein*(1-alpha) + jaccard*alpha
+    comparacao_medidas = normalizacao.comparar_medidas(texto1, texto2)
+    dicionario["descricao1"] = texto1
+    dicionario["descricao2"] = texto2
+    dicionario["levenshtein"] = levenshtein
+    dicionario["jaccard"] = jaccard
+    dicionario["similaridade_textual"] = similaridade_textual
+    dicionario["comparacao_medidas"] = comparacao_medidas
+    return dicionario
 
-# descricoes = [
-#     "arroz branco kg",
-#     "arroz integral kg",
-#     "feijao preto kg"
-# ]
-# for i in range(len(descricoes)):
-#     descricoes[i] = normalizacao.normalizar_texto(descricoes[i])
-
-# vectorizer = TfidfVectorizer(
-#     tokenizer=str.split,
-#     token_pattern=None
-# )
-
-# matriz = vectorizer.fit_transform(descricoes)
-# nomes = vectorizer.get_feature_names_out()
-# matriz_nomes = vectorizer.transform(nomes)
-
-# print(pd.DataFrame(matriz.toarray(), columns=nomes, index=descricoes))
-# similaridade = cosine_similarity(matriz, matriz_nomes)
-# matriz_similaridade = cosine_similarity(matriz)
-# print(pd.DataFrame(similaridade, columns=nomes, index=descricoes))
-# print(pd.DataFrame(matriz_similaridade, columns=descricoes, index=descricoes))

@@ -295,4 +295,3 @@ def comparar_medidas(texto1:str, texto2:str)->str:
     return "indeterminado"
 
 
-
