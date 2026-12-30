@@ -1,0 +1,2129 @@
+{
+  "periodo_utc": [
+    "2026-12-30T19:13:23.027497+00:00",
+    "2026-12-30T19:25:13.188987+00:00"
+  ],
+  "sqlite": {
+    "quantidades": {
+      "orgao": 135,
+      "contratacao": 310,
+      "item": 4583,
+      "fornecedor": 554,
+      "resultado": 2520,
+      "progresso": 1
+    },
+    "schema": {
+      "orgao": "CREATE TABLE orgao (\n    id INTEGER PRIMARY KEY,\n    cnpj TEXT NOT NULL UNIQUE,\n    razao_social TEXT NOT NULL,\n    poder_id TEXT,\n    esfera_id TEXT\n)",
+      "contratacao": "CREATE TABLE contratacao (\n    id INTEGER PRIMARY KEY,\n\n    orgao_id INTEGER NOT NULL,\n\n    ano INTEGER NOT NULL,\n    sequencial INTEGER NOT NULL,\n\n    numero_controle_pncp TEXT,\n    numero_compra TEXT,\n    processo TEXT,\n\n    objeto_compra TEXT,\n\n    valor_total_estimado_centavos INTEGER,\n    valor_total_homologado_centavos INTEGER,\n\n    modalidade_id INTEGER,\n    modalidade_nome TEXT,\n\n    data_publicacao TEXT,\n\n    FOREIGN KEY (orgao_id)\n        REFERENCES orgao(id),\n\n    UNIQUE (orgao_id, ano, sequencial)\n)",
+      "item": "CREATE TABLE item (\n    id INTEGER PRIMARY KEY, \n    contratacao_id INTEGER NOT NULL,\n    numero_item INTEGER NOT NULL,\n    descricao TEXT,\n    material_ou_servico TEXT,\n    quantidade INTEGER,\n    unidade_medida TEXT,\n    valor_unitario_estimado_centavos INTEGER,\n    valor_total_estimado_centavos INTEGER,\n\n    FOREIGN KEY (contratacao_id)\n        REFERENCES contratacao(id),\n    \n    UNIQUE (contratacao_id, numero_item)\n)",
+      "fornecedor": "CREATE TABLE fornecedor (\n    id INTEGER PRIMARY KEY,\n    ni_fornecedor TEXT NOT NULL UNIQUE,\n    razao_social TEXT,\n    tipo_pessoa TEXT,\n    porte_id INTEGER,\n    porte_nome TEXT,\n    natureza_juridica_id TEXT,\n    natureza_juridica_nome TEXT,\n    codigo_pais TEXT\n)",
+      "resultado": "CREATE TABLE resultado (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL,\n    fornecedor_id INTEGER NOT NULL,\n    sequencial_resultado INTEGER NOT NULL,\n    quantidade homologada REAL,\n    valor_unitario_homologado_centavos INTEGER,\n    valor_total_homologado_centavos INTEGER,\n    percentual_desconto REAL,\n    data_resultado TEXT,\n    situacao_resultado_id INTEGER,\n    situacao_resultado_nome TEXT,\n\n    FOREIGN KEY (item_id)\n        REFERENCES item(id),\n\n    FOREIGN KEY (fornecedor_id)\n        REFERENCES fornecedor(id),\n\n    UNIQUE (item_id, sequencial_resultado)\n\n)",
+      "progresso": "CREATE TABLE progresso (\n    id INTEGER PRIMARY KEY,\n    uf TEXT NOT NULL,\n    data_inicial INTEGER NOT NULL,\n    data_final INTEGER NOT NULL,\n    codigo_modalidade_contratacao INTEGER NOT NULL,\n    ultima_pagina INTEGER NOT NULL,\n\n    UNIQUE (\n        uf,\n        data_inicial,\n        data_final,\n        codigo_modalidade_contratacao\n    )\n)"
+    },
+    "quick_check": "ok",
+    "violacoes_fk": 0,
+    "tipo_quantidades": {
+      "item": {
+        "integer": 4583
+      },
+      "resultado": {
+        "real": 2520
+      }
+    },
+    "sha256": "c93bef232422677ba3398c8249fb8bdeac6275add81ef709e6076ccb223520e0"
+  },
+  "populacao": {
+    "n": 310,
+    "estratos": {
+      "E|M|com resultado": 84,
+      "E|S|com resultado": 23,
+      "F|S|com resultado": 4,
+      "F|M|com resultado": 6,
+      "N|S|com resultado": 3,
+      "M|M|com resultado": 83,
+      "M|S|sem resultado": 16,
+      "M|S|com resultado": 23,
+      "M|M|sem resultado": 50,
+      "N|M|com resultado": 2,
+      "E|M|sem resultado": 9,
+      "E|S|sem resultado": 4,
+      "M|MS|com resultado": 1,
+      "N|M|sem resultado": 1,
+      "F|M|sem resultado": 1
+    }
+  },
+  "presenca_amostra_pncp_compras": {
+    "presente/presente": 19,
+    "presente/ausente": 13
+  },
+  "amostra_n": 32,
+  "cobertura_recorte": {
+    "pncp": {
+      "totais_declarados": [
+        1683
+      ],
+      "paginas_declaradas": 34,
+      "paginas_lidas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "paginas_faltantes": [],
+      "linhas": 1683,
+      "linhas_brutas": 1683,
+      "ids_validos_distintos": 1683,
+      "esferas": {
+        "M": 966,
+        "E": 630,
+        "N": 47,
+        "F": 40
+      },
+      "modalidade_pncp_bruta": {
+        "6": 1683
+      },
+      "datas": {
+        "2025-05-01": 4,
+        "2025-05-02": 45,
+        "2025-05-03": 1,
+        "2025-05-05": 262,
+        "2025-05-06": 301,
+        "2025-05-07": 364,
+        "2025-05-08": 368,
+        "2025-05-09": 337,
+        "2025-05-10": 1
+      },
+      "excluidas": {
+        "None": 1683
+      }
+    },
+    "compras": {
+      "totais_declarados": [
+        1096
+      ],
+      "paginas_declaradas": 3,
+      "paginas_lidas": [
+        1,
+        2,
+        3
+      ],
+      "paginas_faltantes": [],
+      "linhas": 868,
+      "linhas_brutas": 1096,
+      "ids_validos_distintos": 868,
+      "esferas": {
+        "M": 175,
+        "E": 628,
+        "N": 26,
+        "F": 39
+      },
+      "modalidade_pncp_bruta": {
+        "6": 1095,
+        "7": 1
+      },
+      "datas": {
+        "2025-05-02": 38,
+        "2025-05-05": 116,
+        "2025-05-06": 154,
+        "2025-05-07": 199,
+        "2025-05-08": 203,
+        "2025-05-09": 158
+      },
+      "excluidas": {
+        "False": 868
+      }
+    },
+    "intersecao_ids_capturados": 868,
+    "so_pncp_ids_capturados": 815,
+    "so_compras_ids_capturados": 0
+  },
+  "comparacao": {
+    "contratacao": {
+      "compras_completas": 32,
+      "pncp": 32,
+      "compras": 19,
+      "intersecao": 19,
+      "uniao": 32,
+      "so_pncp": 13,
+      "so_compras": 0
+    },
+    "item": {
+      "compras_completas": 31,
+      "pncp": 662,
+      "compras": 300,
+      "intersecao": 300,
+      "uniao": 662,
+      "so_pncp": 362,
+      "so_compras": 0
+    },
+    "resultado": {
+      "compras_completas": 28,
+      "pncp": 122,
+      "compras": 109,
+      "intersecao": 109,
+      "uniao": 122,
+      "so_pncp": 13,
+      "so_compras": 0,
+      "fornecedor_mesmo_ni_pares": 169,
+      "pares_com_fornecedor_nas_duas": 169
+    }
+  },
+  "comparacao_em_compras_comuns": {
+    "contratacao": {
+      "compras_completas": 19,
+      "pncp": 19,
+      "compras": 19,
+      "intersecao": 19,
+      "uniao": 19
+    },
+    "item": {
+      "compras_completas": 19,
+      "pncp": 300,
+      "compras": 300,
+      "intersecao": 300,
+      "uniao": 300
+    },
+    "resultado": {
+      "compras_completas": 17,
+      "pncp": 109,
+      "compras": 109,
+      "intersecao": 109,
+      "uniao": 109
+    }
+  },
+  "totais_amostra": {
+    "pncp": {
+      "contratacao": 32,
+      "item": 1062,
+      "resultado": 242
+    },
+    "compras": {
+      "contratacao": 19,
+      "item": 320,
+      "resultado": 279
+    }
+  },
+  "fornecedores_resultados_pareados": {
+    "pncp": 30,
+    "compras": 30,
+    "intersecao": 30
+  },
+  "diagnostico_chaves": {
+    "pncp": {
+      "contratacao": {
+        "duplicatas": 0,
+        "chave_invalida": 0
+      },
+      "item": {
+        "duplicatas": 0,
+        "chave_invalida": 0,
+        "com_multiplos_resultados": 20
+      },
+      "resultado": {
+        "duplicatas": 0,
+        "chave_invalida": 0,
+        "orfaos_do_item": 0,
+        "item_ambiguo": 0,
+        "datas_comparadas": 242,
+        "anterior_publicacao": 0,
+        "mes_posterior": 105
+      }
+    },
+    "compras": {
+      "contratacao": {
+        "duplicatas": 0,
+        "chave_invalida": 0
+      },
+      "item": {
+        "duplicatas": 20,
+        "chave_invalida": 0,
+        "com_multiplos_resultados": 20
+      },
+      "resultado": {
+        "duplicatas": 0,
+        "chave_invalida": 0,
+        "orfaos_do_item": 0,
+        "item_ambiguo": 0,
+        "datas_comparadas": 279,
+        "anterior_publicacao": 0,
+        "mes_posterior": 114
+      }
+    }
+  },
+  "qualidade": {
+    "pncp": {
+      "contratacao_cnpj_invalido": 0,
+      "fornecedor_pj_cnpj_invalido": 0,
+      "resultado_sem_fornecedor": 0,
+      "fornecedor_tipo": {
+        "PJ": 242
+      },
+      "quantidades_nao_positivas": {
+        "item": 0,
+        "resultado": 0
+      },
+      "item_flag_resultado": {
+        "False": 549,
+        "True": 513
+      },
+      "catalogo": {
+        "catalogoCodigoItem": {
+          "n": 1062,
+          "ausentes": 0,
+          "nulos": 1062,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "descricao": {
+          "n": 1062,
+          "ausentes": 0,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 1062,
+          "percentual_preenchido": 100.0,
+          "tipos": "str"
+        },
+        "informacaoComplementar": {
+          "n": 1062,
+          "ausentes": 0,
+          "nulos": 1062,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "descricaodetalhada": {
+          "n": 1062,
+          "ausentes": 1062,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "codigoPdm": {
+          "n": 1062,
+          "ausentes": 1062,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "codigoClasse": {
+          "n": 1062,
+          "ausentes": 1062,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "codigoGrupo": {
+          "n": 1062,
+          "ausentes": 1062,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "ncmNbsCodigo": {
+          "n": 1062,
+          "ausentes": 0,
+          "nulos": 1057,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 5,
+          "percentual_preenchido": 0.47,
+          "tipos": "str"
+        },
+        "codigo_nao_zero": 0,
+        "M": {
+          "n": 889,
+          "codigo_nao_zero": 0
+        },
+        "S": {
+          "n": 173,
+          "codigo_nao_zero": 0
+        },
+        "genericas": 11
+      }
+    },
+    "compras": {
+      "contratacao_cnpj_invalido": 0,
+      "fornecedor_pj_cnpj_invalido": 0,
+      "resultado_sem_fornecedor": 0,
+      "fornecedor_tipo": {
+        "PJ": 279
+      },
+      "quantidades_nao_positivas": {
+        "item": 0,
+        "resultado": 0
+      },
+      "item_flag_resultado": {
+        "None": 41,
+        "True": 279
+      },
+      "catalogo": {
+        "codItemCatalogo": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 22,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 298,
+          "percentual_preenchido": 93.12,
+          "tipos": "int"
+        },
+        "descricaoResumida": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 320,
+          "percentual_preenchido": 100.0,
+          "tipos": "str"
+        },
+        "informacaoComplementar": {
+          "n": 320,
+          "ausentes": 320,
+          "nulos": 0,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 0,
+          "percentual_preenchido": 0.0,
+          "tipos": ""
+        },
+        "descricaodetalhada": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 22,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 298,
+          "percentual_preenchido": 93.12,
+          "tipos": "str"
+        },
+        "codigoPdm": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 155,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 165,
+          "percentual_preenchido": 51.56,
+          "tipos": "str"
+        },
+        "codigoClasse": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 155,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 165,
+          "percentual_preenchido": 51.56,
+          "tipos": "int"
+        },
+        "codigoGrupo": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 187,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 133,
+          "percentual_preenchido": 41.56,
+          "tipos": "int"
+        },
+        "codigoNCM": {
+          "n": 320,
+          "ausentes": 0,
+          "nulos": 315,
+          "vazios": 0,
+          "zeros": 0,
+          "preenchidos": 5,
+          "percentual_preenchido": 1.56,
+          "tipos": "str"
+        },
+        "codigo_nao_zero": 298,
+        "M": {
+          "n": 186,
+          "codigo_nao_zero": 165
+        },
+        "S": {
+          "n": 134,
+          "codigo_nao_zero": 133
+        },
+        "genericas": 11
+      }
+    }
+  },
+  "catalogo_pareado": {
+    "pncp": {
+      "catalogoCodigoItem": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 300,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "descricao": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 300,
+        "percentual_preenchido": 100.0,
+        "tipos": "str"
+      },
+      "informacaoComplementar": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 300,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "descricaodetalhada": {
+        "n": 300,
+        "ausentes": 300,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "codigoPdm": {
+        "n": 300,
+        "ausentes": 300,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "codigoClasse": {
+        "n": 300,
+        "ausentes": 300,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "codigoGrupo": {
+        "n": 300,
+        "ausentes": 300,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "ncmNbsCodigo": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 295,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 5,
+        "percentual_preenchido": 1.67,
+        "tipos": "str"
+      },
+      "codigo_nao_zero": 0,
+      "M": {
+        "n": 166,
+        "codigo_nao_zero": 0
+      },
+      "S": {
+        "n": 134,
+        "codigo_nao_zero": 0
+      },
+      "genericas": 11
+    },
+    "compras": {
+      "codItemCatalogo": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 22,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 278,
+        "percentual_preenchido": 92.67,
+        "tipos": "int"
+      },
+      "descricaoResumida": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 300,
+        "percentual_preenchido": 100.0,
+        "tipos": "str"
+      },
+      "informacaoComplementar": {
+        "n": 300,
+        "ausentes": 300,
+        "nulos": 0,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 0,
+        "percentual_preenchido": 0.0,
+        "tipos": ""
+      },
+      "descricaodetalhada": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 22,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 278,
+        "percentual_preenchido": 92.67,
+        "tipos": "str"
+      },
+      "codigoPdm": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 155,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 145,
+        "percentual_preenchido": 48.33,
+        "tipos": "str"
+      },
+      "codigoClasse": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 155,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 145,
+        "percentual_preenchido": 48.33,
+        "tipos": "int"
+      },
+      "codigoGrupo": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 167,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 133,
+        "percentual_preenchido": 44.33,
+        "tipos": "int"
+      },
+      "codigoNCM": {
+        "n": 300,
+        "ausentes": 0,
+        "nulos": 295,
+        "vazios": 0,
+        "zeros": 0,
+        "preenchidos": 5,
+        "percentual_preenchido": 1.67,
+        "tipos": "str"
+      },
+      "codigo_nao_zero": 278,
+      "M": {
+        "n": 166,
+        "codigo_nao_zero": 145
+      },
+      "S": {
+        "n": 134,
+        "codigo_nao_zero": 133
+      },
+      "genericas": 11
+    }
+  },
+  "precisao": {
+    "pncp": {
+      "contratacao": {
+        "valorTotalEstimado": {
+          "n": 32,
+          "invalidos": 0,
+          "zeros": 5,
+          "negativos": 0,
+          "fracionarios": 22,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 0,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": "0.00",
+          "perda_absoluta_media": "0",
+          "perda_relativa_max": "0",
+          "vira_zero": 0
+        },
+        "valorTotalHomologado": {
+          "n": 20,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 11,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 0,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": "0.00",
+          "perda_absoluta_media": "0",
+          "perda_relativa_max": "0",
+          "vira_zero": 0
+        }
+      },
+      "item": {
+        "valorUnitarioEstimado": {
+          "n": 1062,
+          "invalidos": 0,
+          "zeros": 250,
+          "negativos": 0,
+          "fracionarios": 756,
+          "casas_significativas_maior_2": 214,
+          "casas_lexicais_maior_2": 812,
+          "perdas_pipeline": 214,
+          "perda_absoluta_max": "0.0050",
+          "perda_absoluta_media": "0.0006027306967984934086629001883",
+          "perda_relativa_max": "0.08814589665653495440729483283",
+          "vira_zero": 0
+        },
+        "valorTotal": {
+          "n": 1062,
+          "invalidos": 0,
+          "zeros": 250,
+          "negativos": 0,
+          "fracionarios": 518,
+          "casas_significativas_maior_2": 67,
+          "casas_lexicais_maior_2": 812,
+          "perdas_pipeline": 67,
+          "perda_absoluta_max": "0.0050",
+          "perda_absoluta_media": "0.0002370998116760828625235404896",
+          "perda_relativa_max": "0.001739130434782608695652173913",
+          "vira_zero": 0
+        },
+        "quantidade": {
+          "n": 1062,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 0,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 1062,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": null,
+          "perda_absoluta_media": null,
+          "perda_relativa_max": null,
+          "vira_zero": null
+        },
+        "quantidade_x_unitario": {
+          "n": 1062,
+          "delta_maior_centavo": 6,
+          "delta_max": "27.47000000"
+        }
+      },
+      "resultado": {
+        "valorUnitarioHomologado": {
+          "n": 242,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 117,
+          "casas_significativas_maior_2": 17,
+          "casas_lexicais_maior_2": 242,
+          "perdas_pipeline": 17,
+          "perda_absoluta_max": "0.0050",
+          "perda_absoluta_media": "0.0002421487603305785123966942149",
+          "perda_relativa_max": "1",
+          "vira_zero": 1
+        },
+        "valorTotalHomologado": {
+          "n": 242,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 80,
+          "casas_significativas_maior_2": 8,
+          "casas_lexicais_maior_2": 242,
+          "perdas_pipeline": 8,
+          "perda_absoluta_max": "0.0050",
+          "perda_absoluta_media": "0.00007603305785123966942148760331",
+          "perda_relativa_max": "1",
+          "vira_zero": 1
+        },
+        "quantidadeHomologada": {
+          "n": 242,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 0,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 242,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": null,
+          "perda_absoluta_media": null,
+          "perda_relativa_max": null,
+          "vira_zero": null
+        },
+        "percentualDesconto": {
+          "n": 242,
+          "invalidos": 0,
+          "zeros": 211,
+          "negativos": 0,
+          "fracionarios": 31,
+          "casas_significativas_maior_2": 29,
+          "casas_lexicais_maior_2": 242,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": null,
+          "perda_absoluta_media": null,
+          "perda_relativa_max": null,
+          "vira_zero": null
+        },
+        "quantidade_x_unitario": {
+          "n": 242,
+          "delta_maior_centavo": 0,
+          "delta_max": "0E-9"
+        }
+      }
+    },
+    "compras": {
+      "contratacao": {
+        "valorTotalEstimado": {
+          "n": 19,
+          "invalidos": 0,
+          "zeros": 3,
+          "negativos": 0,
+          "fracionarios": 12,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 19,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": "0E-8",
+          "perda_absoluta_media": "0",
+          "perda_relativa_max": "0",
+          "vira_zero": 0
+        },
+        "valorTotalHomologado": {
+          "n": 14,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 8,
+          "casas_significativas_maior_2": 1,
+          "casas_lexicais_maior_2": 14,
+          "perdas_pipeline": 1,
+          "perda_absoluta_max": "0.00160000",
+          "perda_absoluta_media": "0.0001142857142857142857142857143",
+          "perda_relativa_max": "2.214461676952779335723845083E-9",
+          "vira_zero": 0
+        }
+      },
+      "item": {
+        "valorUnitarioEstimado": {
+          "n": 320,
+          "invalidos": 0,
+          "zeros": 30,
+          "negativos": 0,
+          "fracionarios": 251,
+          "casas_significativas_maior_2": 38,
+          "casas_lexicais_maior_2": 320,
+          "perdas_pipeline": 38,
+          "perda_absoluta_max": "0.00330000",
+          "perda_absoluta_media": "0.000391875",
+          "perda_relativa_max": "0.00006867374353062120603579774958",
+          "vira_zero": 0
+        },
+        "valorTotal": {
+          "n": 320,
+          "invalidos": 0,
+          "zeros": 30,
+          "negativos": 0,
+          "fracionarios": 225,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 320,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": "0E-8",
+          "perda_absoluta_media": "0",
+          "perda_relativa_max": "0",
+          "vira_zero": 0
+        },
+        "quantidade": {
+          "n": 320,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 0,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 320,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": null,
+          "perda_absoluta_media": null,
+          "perda_relativa_max": null,
+          "vira_zero": null
+        },
+        "quantidade_x_unitario": {
+          "n": 320,
+          "delta_maior_centavo": 6,
+          "delta_max": "27.4700000000000000"
+        }
+      },
+      "resultado": {
+        "valorUnitarioHomologado": {
+          "n": 279,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 95,
+          "casas_significativas_maior_2": 6,
+          "casas_lexicais_maior_2": 279,
+          "perdas_pipeline": 6,
+          "perda_absoluta_max": "0.00420000",
+          "perda_absoluta_media": "0.00006057347670250896057347670251",
+          "perda_relativa_max": "1",
+          "vira_zero": 1
+        },
+        "valorTotalHomologado": {
+          "n": 279,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 82,
+          "casas_significativas_maior_2": 6,
+          "casas_lexicais_maior_2": 279,
+          "perdas_pipeline": 6,
+          "perda_absoluta_max": "0.00400000",
+          "perda_absoluta_media": "0.00003010752688172043010752688172",
+          "perda_relativa_max": "1",
+          "vira_zero": 1
+        },
+        "quantidadeHomologada": {
+          "n": 279,
+          "invalidos": 0,
+          "zeros": 0,
+          "negativos": 0,
+          "fracionarios": 0,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 279,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": null,
+          "perda_absoluta_media": null,
+          "perda_relativa_max": null,
+          "vira_zero": null
+        },
+        "percentualDesconto": {
+          "n": 279,
+          "invalidos": 0,
+          "zeros": 279,
+          "negativos": 0,
+          "fracionarios": 0,
+          "casas_significativas_maior_2": 0,
+          "casas_lexicais_maior_2": 279,
+          "perdas_pipeline": 0,
+          "perda_absoluta_max": null,
+          "perda_absoluta_media": null,
+          "perda_relativa_max": null,
+          "vira_zero": null
+        },
+        "quantidade_x_unitario": {
+          "n": 279,
+          "delta_maior_centavo": 0,
+          "delta_max": "0E-16"
+        }
+      }
+    }
+  },
+  "comparacao_sqlite": [
+    {
+      "fonte": "pncp",
+      "entidade": "contratacao",
+      "coluna": "contratacao.valor_total_estimado_centavos",
+      "n": 33,
+      "original_diferente": 0,
+      "arredondado_confere": 33,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "pncp",
+      "entidade": "contratacao",
+      "coluna": "contratacao.valor_total_homologado_centavos",
+      "n": 21,
+      "original_diferente": 0,
+      "arredondado_confere": 21,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "compras",
+      "entidade": "contratacao",
+      "coluna": "contratacao.valor_total_estimado_centavos",
+      "n": 20,
+      "original_diferente": 2,
+      "arredondado_confere": 18,
+      "arredondado_diverge": 2
+    },
+    {
+      "fonte": "compras",
+      "entidade": "contratacao",
+      "coluna": "contratacao.valor_total_homologado_centavos",
+      "n": 15,
+      "original_diferente": 1,
+      "arredondado_confere": 15,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "pncp",
+      "entidade": "item",
+      "coluna": "item.valor_unitario_estimado_centavos",
+      "n": 1067,
+      "original_diferente": 214,
+      "arredondado_confere": 1067,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "pncp",
+      "entidade": "item",
+      "coluna": "item.valor_total_estimado_centavos",
+      "n": 1067,
+      "original_diferente": 67,
+      "arredondado_confere": 1067,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "compras",
+      "entidade": "item",
+      "coluna": "item.valor_unitario_estimado_centavos",
+      "n": 305,
+      "original_diferente": 38,
+      "arredondado_confere": 305,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "compras",
+      "entidade": "item",
+      "coluna": "item.valor_total_estimado_centavos",
+      "n": 305,
+      "original_diferente": 0,
+      "arredondado_confere": 305,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "pncp",
+      "entidade": "resultado",
+      "coluna": "resultado.valor_unitario_homologado_centavos",
+      "n": 247,
+      "original_diferente": 17,
+      "arredondado_confere": 247,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "pncp",
+      "entidade": "resultado",
+      "coluna": "resultado.valor_total_homologado_centavos",
+      "n": 247,
+      "original_diferente": 8,
+      "arredondado_confere": 247,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "compras",
+      "entidade": "resultado",
+      "coluna": "resultado.valor_unitario_homologado_centavos",
+      "n": 284,
+      "original_diferente": 6,
+      "arredondado_confere": 284,
+      "arredondado_diverge": 0
+    },
+    {
+      "fonte": "compras",
+      "entidade": "resultado",
+      "coluna": "resultado.valor_total_homologado_centavos",
+      "n": 284,
+      "original_diferente": 6,
+      "arredondado_confere": 284,
+      "arredondado_diverge": 0
+    }
+  ],
+  "desempenho": [
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "compras",
+      "etapa": "recorte",
+      "requisicoes": 2,
+      "segundos": 10.586,
+      "media_s": 5.091,
+      "mediana_s": 5.091,
+      "p95_s": 10.072538,
+      "bytes_corpo": 1490797,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 702,
+      "registros_por_s": 66.316
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "compras",
+      "etapa": "conhecida1",
+      "requisicoes": 3,
+      "segundos": 4.331,
+      "media_s": 1.176,
+      "mediana_s": 0.19,
+      "p95_s": 3.226562,
+      "bytes_corpo": 18881,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 11,
+      "registros_por_s": 2.54
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "compras",
+      "etapa": "conhecida2",
+      "requisicoes": 3,
+      "segundos": 0.88,
+      "media_s": 0.026,
+      "mediana_s": 0.021,
+      "p95_s": 0.037364,
+      "bytes_corpo": 18881,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 11,
+      "registros_por_s": 12.495
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "compras",
+      "etapa": "lote",
+      "requisicoes": 2,
+      "segundos": 14.812,
+      "media_s": 7.205,
+      "mediana_s": 7.205,
+      "p95_s": 14.236382,
+      "bytes_corpo": 7655,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 5,
+      "registros_por_s": 0.338
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "compras",
+      "etapa": "complementar",
+      "requisicoes": 9,
+      "segundos": 52.229,
+      "media_s": 4.822,
+      "mediana_s": 0.317,
+      "p95_s": 18.417358,
+      "bytes_corpo": 5623,
+      "falhas": 6,
+      "timeouts": 2,
+      "http429": 0,
+      "registros_entregues": 11,
+      "registros_por_s": 0.211
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "compras",
+      "etapa": "csv",
+      "requisicoes": 1,
+      "segundos": 0.02,
+      "media_s": 0.02,
+      "mediana_s": 0.02,
+      "p95_s": 0.020289,
+      "bytes_corpo": 242,
+      "falhas": 1,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 0,
+      "registros_por_s": 0.0
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "pncp",
+      "etapa": "recorte",
+      "requisicoes": 32,
+      "segundos": 442.561,
+      "media_s": 13.091,
+      "mediana_s": 14.123,
+      "p95_s": 18.010905,
+      "bytes_corpo": 2338110,
+      "falhas": 7,
+      "timeouts": 7,
+      "http429": 0,
+      "registros_entregues": 1250,
+      "registros_por_s": 2.824
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "pncp",
+      "etapa": "conhecida1",
+      "requisicoes": 7,
+      "segundos": 12.727,
+      "media_s": 1.474,
+      "mediana_s": 0.03,
+      "p95_s": 10.141847,
+      "bytes_corpo": 13575,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 11,
+      "registros_por_s": 0.864
+    },
+    {
+      "rodada": "20261230T191322_615916Z_piloto",
+      "fonte": "pncp",
+      "etapa": "conhecida2",
+      "requisicoes": 7,
+      "segundos": 4.597,
+      "media_s": 0.312,
+      "mediana_s": 0.038,
+      "p95_s": 1.981808,
+      "bytes_corpo": 13575,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 11,
+      "registros_por_s": 2.393
+    },
+    {
+      "rodada": "20261230T191348_201797Z_amostra",
+      "fonte": "compras",
+      "etapa": "amostra",
+      "requisicoes": 96,
+      "segundos": 236.317,
+      "media_s": 2.064,
+      "mediana_s": 0.39,
+      "p95_s": 8.376907,
+      "bytes_corpo": 1000993,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 618,
+      "registros_por_s": 2.615
+    },
+    {
+      "rodada": "20261230T191348_201797Z_amostra",
+      "fonte": "pncp",
+      "etapa": "amostra",
+      "requisicoes": 302,
+      "segundos": 413.578,
+      "media_s": 0.964,
+      "mediana_s": 0.029,
+      "p95_s": 7.366569,
+      "bytes_corpo": 1542477,
+      "falhas": 1,
+      "timeouts": 1,
+      "http429": 0,
+      "registros_entregues": 1336,
+      "registros_por_s": 3.23
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "compras",
+      "etapa": "recorte_corrigido",
+      "requisicoes": 2,
+      "segundos": 1.34,
+      "media_s": 0.469,
+      "mediana_s": 0.469,
+      "p95_s": 0.562017,
+      "bytes_corpo": 1925561,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 869,
+      "registros_por_s": 648.716
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "compras",
+      "etapa": "lote_ampliado",
+      "requisicoes": 2,
+      "segundos": 12.553,
+      "media_s": 6.076,
+      "mediana_s": 6.076,
+      "p95_s": 11.395044,
+      "bytes_corpo": 16635,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 10,
+      "registros_por_s": 0.797
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "compras",
+      "etapa": "limite_data",
+      "requisicoes": 1,
+      "segundos": 0.035,
+      "media_s": 0.035,
+      "mediana_s": 0.035,
+      "p95_s": 0.034627,
+      "bytes_corpo": 249,
+      "falhas": 1,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 0,
+      "registros_por_s": 0.0
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "compras",
+      "etapa": "csv",
+      "requisicoes": 2,
+      "segundos": 4.524,
+      "media_s": 0.166,
+      "mediana_s": 0.166,
+      "p95_s": 0.29992,
+      "bytes_corpo": 4808,
+      "falhas": 1,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 11,
+      "registros_por_s": 2.432
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "compras",
+      "etapa": "complementar",
+      "requisicoes": 4,
+      "segundos": 7.004,
+      "media_s": 1.275,
+      "mediana_s": 1.493,
+      "p95_s": 2.07492,
+      "bytes_corpo": 31643,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 21,
+      "registros_por_s": 2.998
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "pncp",
+      "etapa": "recorte_continuacao",
+      "requisicoes": 19,
+      "segundos": 263.596,
+      "media_s": 12.882,
+      "mediana_s": 13.578,
+      "p95_s": 18.01626,
+      "bytes_corpo": 1177571,
+      "falhas": 6,
+      "timeouts": 5,
+      "http429": 0,
+      "registros_entregues": 633,
+      "registros_por_s": 2.401
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "pncp",
+      "etapa": "paginacao",
+      "requisicoes": 3,
+      "segundos": 0.941,
+      "media_s": 0.046,
+      "mediana_s": 0.039,
+      "p95_s": 0.059951,
+      "bytes_corpo": 5333,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 5,
+      "registros_por_s": 5.316
+    },
+    {
+      "rodada": "20261230T191932_923839Z_sondas",
+      "fonte": "pncp",
+      "etapa": "incremental",
+      "requisicoes": 1,
+      "segundos": 5.96,
+      "media_s": 5.96,
+      "mediana_s": 5.96,
+      "p95_s": 5.959641,
+      "bytes_corpo": 188,
+      "falhas": 1,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 0,
+      "registros_por_s": 0.0
+    },
+    {
+      "rodada": "20261230T192128_672211Z_csv",
+      "fonte": "repositorio",
+      "etapa": "csv_repositorio",
+      "requisicoes": 4,
+      "segundos": 1.979,
+      "media_s": 0.171,
+      "mediana_s": 0.076,
+      "p95_s": 0.46852,
+      "bytes_corpo": 262144,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 0,
+      "registros_por_s": 0.0
+    },
+    {
+      "rodada": "20261230T192306_457303Z_recorte",
+      "fonte": "compras",
+      "etapa": "recorte_janela_ampliada",
+      "requisicoes": 3,
+      "segundos": 1.721,
+      "media_s": 0.306,
+      "mediana_s": 0.327,
+      "p95_s": 0.44884,
+      "bytes_corpo": 2431445,
+      "falhas": 0,
+      "timeouts": 0,
+      "http429": 0,
+      "registros_entregues": 1096,
+      "registros_por_s": 636.962
+    },
+    {
+      "rodada": "20261230T192306_457303Z_recorte",
+      "fonte": "compras",
+      "etapa": "incremental",
+      "requisicoes": 3,
+      "segundos": 24.751,
+      "media_s": 7.449,
+      "mediana_s": 2.412,
+      "p95_s": 18.014458,
+      "bytes_corpo": 146,
+      "falhas": 1,
+      "timeouts": 1,
+      "http429": 0,
+      "registros_entregues": 0,
+      "registros_por_s": 0.0
+    },
+    {
+      "rodada": "20261230T192306_457303Z_recorte",
+      "fonte": "pncp",
+      "etapa": "recorte_continuacao",
+      "requisicoes": 5,
+      "segundos": 43.037,
+      "media_s": 7.966,
+      "mediana_s": 3.609,
+      "p95_s": 18.018223,
+      "bytes_corpo": 329972,
+      "falhas": 1,
+      "timeouts": 1,
+      "http429": 0,
+      "registros_entregues": 183,
+      "registros_por_s": 4.252
+    },
+    {
+      "rodada": "20261230T192444_098047Z_atualizacao",
+      "fonte": "pncp",
+      "etapa": "incremental",
+      "requisicoes": 3,
+      "segundos": 29.491,
+      "media_s": 9.029,
+      "mediana_s": 8.275,
+      "p95_s": 18.008533,
+      "bytes_corpo": 2008,
+      "falhas": 1,
+      "timeouts": 1,
+      "http429": 0,
+      "registros_entregues": 1,
+      "registros_por_s": 0.034
+    }
+  ],
+  "sondas": [
+    {
+      "fonte": "compras",
+      "etapa": "lote/item",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2_consultarItensContratacoes_PNCP_14133",
+      "http": 200,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 73,
+      "total_registros": 0
+    },
+    {
+      "fonte": "compras",
+      "etapa": "lote/resultado",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3_consultarResultadoItensContratacoes_PNCP_14133",
+      "http": 200,
+      "erro": null,
+      "linhas": 5,
+      "chave_alvo": 5,
+      "tipo": "application/json",
+      "bytes": 7582,
+      "total_registros": 5
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/catmat",
+      "url": "https://dadosabertos.compras.gov.br/modulo-material/4_consultarItemMaterial",
+      "http": 200,
+      "erro": null,
+      "linhas": 1,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 862,
+      "total_registros": 1
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/caracteristicas",
+      "url": "https://dadosabertos.compras.gov.br/modulo-material/7_consultarMaterialCaracteristicas",
+      "http": 200,
+      "erro": null,
+      "linhas": 10,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 3797,
+      "total_registros": 12
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/catser",
+      "url": "https://dadosabertos.compras.gov.br/modulo-servico/6_consultarItemServico",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/problem+json",
+      "bytes": 232,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/precos",
+      "url": "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/problem+json",
+      "bytes": 236,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "csv",
+      "url": "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1.1_consultarMaterial_CSV",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/problem+json",
+      "bytes": 242,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/fornecedor",
+      "url": "https://dadosabertos.compras.gov.br/modulo-fornecedor/1_consultarFornecedor",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/problem+json",
+      "bytes": 234,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/contratos",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratos/1.1_consultarContratos_Id",
+      "http": 200,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 73,
+      "total_registros": 0
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/contratos",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratos/2.1_consultarContratosItem_Id",
+      "http": null,
+      "erro": "ReadTimeout",
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": null,
+      "bytes": null,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/contratos",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratos/2.1_consultarContratosItem_Id",
+      "http": null,
+      "erro": "ReadTimeout",
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": null,
+      "bytes": null,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/ocds",
+      "url": "https://dadosabertos.compras.gov.br/modulo-ocds/1_releases",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/problem+json",
+      "bytes": 189,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "lote_ampliado/item",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2_consultarItensContratacoes_PNCP_14133",
+      "http": 200,
+      "erro": null,
+      "linhas": 5,
+      "chave_alvo": 5,
+      "tipo": "application/json",
+      "bytes": 9053,
+      "total_registros": 5
+    },
+    {
+      "fonte": "compras",
+      "etapa": "lote_ampliado/resultado",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3_consultarResultadoItensContratacoes_PNCP_14133",
+      "http": 200,
+      "erro": null,
+      "linhas": 5,
+      "chave_alvo": 5,
+      "tipo": "application/json",
+      "bytes": 7582,
+      "total_registros": 5
+    },
+    {
+      "fonte": "compras",
+      "etapa": "limite_data/compras",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/1_consultarContratacoes_PNCP_14133",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/problem+json",
+      "bytes": 249,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "csv",
+      "url": "https://dadosabertos.compras.gov.br/modulo-uasg/2.1_consultarOrgao_CSV",
+      "http": 404,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 54,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/catser",
+      "url": "https://dadosabertos.compras.gov.br/modulo-servico/6_consultarItemServico",
+      "http": 200,
+      "erro": null,
+      "linhas": 10,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 5409,
+      "total_registros": 3114
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/precos",
+      "url": "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial",
+      "http": 200,
+      "erro": null,
+      "linhas": 10,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 22464,
+      "total_registros": 1395
+    },
+    {
+      "fonte": "compras",
+      "etapa": "csv",
+      "url": "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1.1_consultarMaterial_CSV",
+      "http": 200,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "text/csv",
+      "bytes": 4754,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/fornecedor",
+      "url": "https://dadosabertos.compras.gov.br/modulo-fornecedor/1_consultarFornecedor",
+      "http": 200,
+      "erro": null,
+      "linhas": 1,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 2156,
+      "total_registros": 1
+    },
+    {
+      "fonte": "compras",
+      "etapa": "complementar/ocds",
+      "url": "https://dadosabertos.compras.gov.br/modulo-ocds/1_releases",
+      "http": 200,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 1614,
+      "total_registros": null
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "paginacao/item",
+      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/48198725000162/compras/2025/52/itens",
+      "http": 200,
+      "erro": null,
+      "linhas": 2,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 2117,
+      "total_registros": null
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "paginacao/item",
+      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/48198725000162/compras/2025/52/itens",
+      "http": 200,
+      "erro": null,
+      "linhas": 2,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 2104,
+      "total_registros": null
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "paginacao/item",
+      "url": "https://pncp.gov.br/api/pncp/v1/orgaos/48198725000162/compras/2025/52/itens",
+      "http": 200,
+      "erro": null,
+      "linhas": 1,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 1112,
+      "total_registros": null
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "incremental/contratacao",
+      "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/atualizacao",
+      "http": 400,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 188,
+      "total_registros": null
+    },
+    {
+      "fonte": "repositorio",
+      "etapa": "csv_repositorio",
+      "url": "https://repositorio.dados.gov.br/seges/comprasgov/pncp/2025/05/compra_2025_05.csv.zip",
+      "http": 206,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/zip",
+      "bytes": 65536,
+      "total_registros": null
+    },
+    {
+      "fonte": "repositorio",
+      "etapa": "csv_repositorio",
+      "url": "https://repositorio.dados.gov.br/seges/comprasgov/pncp/2025/05/compra_item_2025_05.csv.zip",
+      "http": 206,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/zip",
+      "bytes": 65536,
+      "total_registros": null
+    },
+    {
+      "fonte": "repositorio",
+      "etapa": "csv_repositorio",
+      "url": "https://repositorio.dados.gov.br/seges/comprasgov/pncp/2025/05/item_resultado_2025_05.csv.zip",
+      "http": 206,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/zip",
+      "bytes": 65536,
+      "total_registros": null
+    },
+    {
+      "fonte": "repositorio",
+      "etapa": "csv_repositorio",
+      "url": "https://repositorio.dados.gov.br/seges/comprasgov/propostas/2025/05/propostas-2025-05.csv.zip",
+      "http": 206,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/zip",
+      "bytes": 65536,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "incremental/item",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/2.1_consultarItensContratacoes_PNCP_14133_Id",
+      "http": 200,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 73,
+      "total_registros": 0
+    },
+    {
+      "fonte": "compras",
+      "etapa": "incremental/resultado",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "http": null,
+      "erro": "ReadTimeout",
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": null,
+      "bytes": null,
+      "total_registros": null
+    },
+    {
+      "fonte": "compras",
+      "etapa": "incremental/resultado",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id",
+      "http": 200,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 73,
+      "total_registros": 0
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "incremental/contratacao",
+      "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/atualizacao",
+      "http": 204,
+      "erro": null,
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 0,
+      "total_registros": null
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "incremental/contratacao",
+      "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/atualizacao",
+      "http": null,
+      "erro": "ReadTimeout",
+      "linhas": 0,
+      "chave_alvo": 0,
+      "tipo": null,
+      "bytes": null,
+      "total_registros": null
+    },
+    {
+      "fonte": "pncp",
+      "etapa": "incremental/contratacao",
+      "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/atualizacao",
+      "http": 200,
+      "erro": null,
+      "linhas": 1,
+      "chave_alvo": 0,
+      "tipo": "application/json",
+      "bytes": 2008,
+      "total_registros": 1
+    }
+  ],
+  "divergencias_exemplos": [
+    {
+      "id": [
+        "48198725000162-1-000052/2025",
+        1
+      ],
+      "grupo": "conhecida1",
+      "entidade": "item",
+      "campo_pncp": "catalogoCodigoItem",
+      "campo_compras": "codItemCatalogo",
+      "pncp": null,
+      "compras": "618577",
+      "tipo": "um_preenchido"
+    },
+    {
+      "id": [
+        "48198725000162-1-000052/2025",
+        2
+      ],
+      "grupo": "conhecida1",
+      "entidade": "item",
+      "campo_pncp": "catalogoCodigoItem",
+      "campo_compras": "codItemCatalogo",
+      "pncp": null,
+      "compras": "620336",
+      "tipo": "um_preenchido"
+    },
+    {
+      "id": [
+        "48198725000162-1-000052/2025",
+        3
+      ],
+      "grupo": "conhecida1",
+      "entidade": "item",
+      "campo_pncp": "catalogoCodigoItem",
+      "campo_compras": "codItemCatalogo",
+      "pncp": null,
+      "compras": "480493",
+      "tipo": "um_preenchido"
+    },
+    {
+      "id": [
+        "00394429018581-1-000038/2025"
+      ],
+      "grupo": "amostra",
+      "entidade": "contratacao",
+      "campo_pncp": "valorTotalEstimado",
+      "campo_compras": "valorTotalEstimado",
+      "pncp": "890602.25",
+      "compras": "893175.45000000",
+      "tipo": "divergente"
+    },
+    {
+      "id": [
+        "46374500000194-1-003442/2025"
+      ],
+      "grupo": "amostra",
+      "entidade": "contratacao",
+      "campo_pncp": "valorTotalEstimado",
+      "campo_compras": "valorTotalEstimado",
+      "pncp": "0.00",
+      "compras": "9602500.00000000",
+      "tipo": "divergente"
+    },
+    {
+      "id": [
+        "46377800000127-1-001784/2025"
+      ],
+      "grupo": "amostra",
+      "entidade": "contratacao",
+      "campo_pncp": "valorTotalHomologado",
+      "campo_compras": "valorTotalHomologado",
+      "pncp": "722523.23",
+      "compras": "722523.22840000",
+      "tipo": "divergente"
+    }
+  ],
+  "catalogo_enriquecimento": [
+    {
+      "chave": [
+        "48198725000162-1-000052/2025",
+        1
+      ],
+      "grupo": "conhecida1",
+      "codigo": 618577,
+      "material_ou_servico": "M",
+      "pdm": "6661",
+      "descricao_pncp_caracteres": 15,
+      "detalhe_compras_caracteres": 332
+    },
+    {
+      "chave": [
+        "48198725000162-1-000052/2025",
+        2
+      ],
+      "grupo": "conhecida1",
+      "codigo": 620336,
+      "material_ou_servico": "M",
+      "pdm": "6661",
+      "descricao_pncp_caracteres": 15,
+      "detalhe_compras_caracteres": 311
+    },
+    {
+      "chave": [
+        "48198725000162-1-000052/2025",
+        3
+      ],
+      "grupo": "conhecida1",
+      "codigo": 480493,
+      "material_ou_servico": "M",
+      "pdm": "8435",
+      "descricao_pncp_caracteres": 8,
+      "detalhe_compras_caracteres": 322
+    },
+    {
+      "chave": [
+        "48198725000162-1-000052/2025",
+        4
+      ],
+      "grupo": "conhecida1",
+      "codigo": 602741,
+      "material_ou_servico": "M",
+      "pdm": "10293",
+      "descricao_pncp_caracteres": 8,
+      "detalhe_compras_caracteres": 360
+    },
+    {
+      "chave": [
+        "48198725000162-1-000052/2025",
+        5
+      ],
+      "grupo": "conhecida1",
+      "codigo": 27464,
+      "material_ou_servico": "S",
+      "pdm": null,
+      "descricao_pncp_caracteres": 73,
+      "detalhe_compras_caracteres": 73
+    },
+    {
+      "chave": [
+        "49226780000181-1-000012/2025",
+        1
+      ],
+      "grupo": "amostra",
+      "codigo": 15580,
+      "material_ou_servico": "S",
+      "pdm": null,
+      "descricao_pncp_caracteres": 81,
+      "detalhe_compras_caracteres": 90
+    },
+    {
+      "chave": [
+        "00394452000103-1-009823/2025",
+        1
+      ],
+      "grupo": "amostra",
+      "codigo": 430486,
+      "material_ou_servico": "M",
+      "pdm": "3467",
+      "descricao_pncp_caracteres": 18,
+      "detalhe_compras_caracteres": 240
+    },
+    {
+      "chave": [
+        "00394452000103-1-009823/2025",
+        2
+      ],
+      "grupo": "amostra",
+      "codigo": 429708,
+      "material_ou_servico": "M",
+      "pdm": "3467",
+      "descricao_pncp_caracteres": 18,
+      "detalhe_compras_caracteres": 222
+    },
+    {
+      "chave": [
+        "00394452000103-1-009823/2025",
+        3
+      ],
+      "grupo": "amostra",
+      "codigo": 397980,
+      "material_ou_servico": "M",
+      "pdm": "3467",
+      "descricao_pncp_caracteres": 18,
+      "detalhe_compras_caracteres": 184
+    }
+  ],
+  "catalogo_mesmo_codigo_unidades_distintas": [],
+  "exemplos_precisao": [
+    {
+      "fonte": "pncp",
+      "chave": [
+        "46377800000127-1-001784/2025",
+        5,
+        1
+      ],
+      "campo": "resultado.valor_unitario_homologado_centavos",
+      "original": "0.0001",
+      "sqlite_centavos": "0"
+    },
+    {
+      "fonte": "pncp",
+      "chave": [
+        "46377800000127-1-001784/2025",
+        5,
+        1
+      ],
+      "campo": "resultado.valor_total_homologado_centavos",
+      "original": "0.0001",
+      "sqlite_centavos": "0"
+    },
+    {
+      "fonte": "compras",
+      "chave": [
+        "46377800000127-1-001784/2025",
+        5,
+        1
+      ],
+      "campo": "resultado.valor_unitario_homologado_centavos",
+      "original": "0.00010000",
+      "sqlite_centavos": "0"
+    },
+    {
+      "fonte": "compras",
+      "chave": [
+        "46377800000127-1-001784/2025",
+        5,
+        1
+      ],
+      "campo": "resultado.valor_total_homologado_centavos",
+      "original": "0.00010000",
+      "sqlite_centavos": "0"
+    }
+  ]
+}

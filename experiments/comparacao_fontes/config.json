@@ -1,0 +1,19 @@
+{
+  "semente": 42,
+  "amostra": 32,
+  "alvo": "48198725000162-1-000052/2025",
+  "uf": "SP",
+  "inicio": "2025-05-01",
+  "fim": "2025-05-10",
+  "modalidade": 6,
+  "intervalo_segundos": 0.4,
+  "timeout_conexao": 6,
+  "timeout_leitura": 18,
+  "tentativas": 2,
+  "espera_maxima_retry": 30,
+  "teto_consultas_por_fonte": 550,
+  "teto_resultados_por_compra_pncp": 30,
+  "teto_paginas_itens_pncp": 8,
+  "teto_paginas_lote": 8,
+  "teto_bytes_resposta": 4000000
+}
