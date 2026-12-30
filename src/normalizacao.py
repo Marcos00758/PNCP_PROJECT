@@ -6,7 +6,7 @@ A padronização textual não garante equivalência comercial entre produtos.
 
 import unicodedata
 import re
-
+import math
 
 # Usar normalizar_unidade_medida antes de consultar este dicionário.
 # quantidade_padronizada = quantidade_original * fator; preços não são convertidos aqui.
@@ -279,3 +279,20 @@ def padronizar_medidas(medidas: list[tuple[str, str]]) -> list[tuple[float, str]
     for valor, unidade in medidas:
         resultado.append(converter_medida(valor, unidade))
     return resultado
+
+def comparar_medidas(texto1:str, texto2:str)->str:
+    medida1 = padronizar_medidas(extrair_medidas(texto1))
+    medida2 = padronizar_medidas(extrair_medidas(texto2))
+    if all(medida1) and all(medida2) and bool(medida1) and bool(medida2) and len(medida1) == len(medida2):
+        for tupla1, tupla2 in zip(medida1,medida2):
+            if tupla1[1] != tupla2[1]:
+                return "indeterminado"
+        for tupla1, tupla2 in zip(medida1,medida2):
+            if not math.isclose(tupla1[0], tupla2[0]):
+                return "diferentes"
+        return "iguais"
+            
+    return "indeterminado"
+
+
+
