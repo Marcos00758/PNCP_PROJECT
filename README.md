@@ -16,7 +16,10 @@ The idea is to understand how each part works.
 
 ## Data source
 
-The data comes from the public PNCP API.
+The data comes from the public PNCP API and the Compras.gov.br monthly CSV
+exports. Original ZIPs from Compras.gov.br are in `data/bronze/comprasgov/`.
+See the [project architecture](docs/ARCHITECTURE.md) for the data layers and
+the SQLite schema.
 
 A procurement can contain many items and each item contains information such as:
 
@@ -205,17 +208,10 @@ Run `python -m tests.test_coleta` from the project root. This script uses
 `assert` checks and the real PNCP API for procurement 52/2025 of CAMARA
 MUNICIPAL DE MOGI GUACU. It checks the returned procurement ID, organization
 link, saved items, item 1 results and supplier links, and foreign key integrity.
-The test creates an in-memory database and executes `database/Query.sql` before
+The test creates an in-memory database and executes `database/schema.sql` before
 collection; the local database is not modified. Internet access and a working
 `pipeline.salvar_contratacao_completa` implementation are required.
 Network errors or changes to published PNCP records can cause this test to fail.
-
-Currently `database/Query.sql` contains `DELETE FROM resultado;`, not table
-definitions. Consequently, `test_coleta` cannot initialize its empty in-memory
-database with that file and will fail before collection. Do not execute that
-SQL file against a populated database just to initialize or inspect it: it
-deletes result records. Schema setup and query maintenance are separate from
-the source documentation described here.
 
 ## Future ideas
 

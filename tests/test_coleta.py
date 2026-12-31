@@ -28,7 +28,7 @@ contratacao_teste = {
 conn = sql.connect(":memory:")
 
 try:
-    esquema = Path(__file__).resolve().parents[1] / "database" / "Query.sql"
+    esquema = Path(__file__).resolve().parents[1] / "database" / "schema.sql"
     conn.executescript(esquema.read_text(encoding="utf-8"))
     conn.execute("PRAGMA foreign_keys = ON")
     cursor = conn.cursor()

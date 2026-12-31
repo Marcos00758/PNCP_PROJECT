@@ -15,13 +15,13 @@ O relatório principal está em [docs/auditoria_pncp_vs_comprasgov.md](../../doc
 Executar na raiz do projeto, com `requests` no ambiente e o SQLite existente disponível. As chamadas de rede são opt-in pelos comandos abaixo. O recálculo usa as respostas em `brutos/` e abre o SQLite em modo de leitura. Use uma cópia do snapshot original se o banco tiver sido atualizado desde a auditoria. O hash desse snapshot está em `resultados/resumo.json`.
 
 ```powershell
-python experiments/comparacao_fontes/coletar.py piloto
-python experiments/comparacao_fontes/coletar.py amostra
-python experiments/comparacao_fontes/sondas.py
-python experiments/comparacao_fontes/verificar_recorte.py
-python experiments/comparacao_fontes/sondar_csv.py
-python experiments/comparacao_fontes/analisar.py
-python experiments/comparacao_fontes/inventariar.py
+python notebooks/comparacao_fontes/coletar.py piloto
+python notebooks/comparacao_fontes/coletar.py amostra
+python notebooks/comparacao_fontes/sondas.py
+python notebooks/comparacao_fontes/verificar_recorte.py
+python notebooks/comparacao_fontes/sondar_csv.py
+python notebooks/comparacao_fontes/analisar.py
+python notebooks/comparacao_fontes/inventariar.py
 ```
 
 As coletas criam pastas datadas. Para reproduzir uma execução específica, deixe em `brutos/` somente as rodadas que pertencem àquela auditoria. `analisar.py` agrega evidências de todas as rodadas presentes. O nome da rodada em cada linha do CSV de desempenho identifica o conjunto temporizado.

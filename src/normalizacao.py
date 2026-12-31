@@ -7,6 +7,7 @@ A padronização textual não garante equivalência comercial entre produtos.
 import unicodedata
 import re
 import math
+from decimal import Decimal
 
 # Usar normalizar_unidade_medida antes de consultar este dicionário.
 # quantidade_padronizada = quantidade_original * fator; preços não são convertidos aqui.
@@ -294,4 +295,36 @@ def comparar_medidas(texto1:str, texto2:str)->str:
             
     return "indeterminado"
 
+FATOR_MONETARIO = 10_000
+MAX_INT64 = (1 << 63) - 1
+MIN_INT64 = -(1 << 63)
+
+
+def converter_valor_escalado(valor: str | None) -> int | None:
+    if valor is None:
+        return None
+
+    decimal_valor = Decimal(valor)
+
+    if not decimal_valor.is_finite():
+        raise ValueError("Valor monetário não finito")
+
+    resultado = decimal_valor * FATOR_MONETARIO
+
+    if resultado != resultado.to_integral_value():
+        raise ValueError("Perda de precisão na representação decimal")
+
+    if not MIN_INT64 <= resultado <= MAX_INT64:
+        raise ValueError("Valor fora dos limites de 64 bits")
+
+    return int(resultado)
+
+def recuperar_valor_original(valor: int | None) -> Decimal | None:
+    if valor is None:
+        return None
+
+    if not MIN_INT64 <= valor <= MAX_INT64:
+        raise ValueError("Valor fora dos limites de 64 bits")
+
+    return Decimal(valor) / FATOR_MONETARIO
 
