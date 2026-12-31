@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 database/*.sqlite3
 logs/*.log
+
+# Dados brutos ficam no armazenamento local.
+/data/bronze/**
+!/data/bronze/**/
+!/data/bronze/**/.gitkeep

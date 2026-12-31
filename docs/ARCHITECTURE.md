@@ -19,6 +19,9 @@ Os notebooks de exploração e reconciliação leem os ZIPs de maio de 2025 em
 `compra_item` e `item_resultado`. Os demais conjuntos do Compras.gov.br e
 os do Comprasnet Contratos estão reservados para coleta futura.
 
+Os arquivos da Bronze ficam no armazenamento local. O Git rastreia apenas os
+`.gitkeep` dessa camada para preservar a estrutura de pastas.
+
 As pastas `data/bronze/pncp/`, `data/silver/` e
 `data/gold/` estão reservadas para as respectivas etapas. As evidências brutas
 da auditoria histórica ficam junto aos scripts que as reproduzem.
