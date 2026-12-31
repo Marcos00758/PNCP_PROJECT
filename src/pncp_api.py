@@ -11,15 +11,15 @@ from src import transformacao
 import time
 
 pagina = 1
-params_publicacao = {"dataInicial": 20250501,
-                     "dataFinal": 20250510,
+params_publicacao = {"dataInicial": 20250511,
+                     "dataFinal": 20250531,
                      "codigoModalidadeContratacao": 6,
                      "uf": "SP",
                      "pagina": pagina}
 tupla_params_publicacao = (params_publicacao["uf"], params_publicacao["dataInicial"], params_publicacao["dataFinal"],
                            params_publicacao["codigoModalidadeContratacao"])
 
-INTERVALO_REQUISICAO = 0.2
+INTERVALO_REQUISICAO = 0.1
 
 
 def buscar_pagina_contratacao(pagina: int, count: int = 0) -> dict:
